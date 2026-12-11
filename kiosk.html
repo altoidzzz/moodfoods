@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodFoods kiosk prototype</title>
+<meta name="claude:search" content="A clickable prototype of the MoodFoods self-ordering kiosk, which adapts a restaurant's menu to health goals. You pick the classic menu or a goal such as high protein, healthy, low carb or veggie, browse fusion dishes across six cuisines, see each ingredient's protein, carbs, fat and calories, add extras that update the macros, and walk through a simulated contactless payment. A touchscreen kiosk in deep green on a fresh sage background.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..800&family=DM+Sans:wght@400..700&display=swap">
+<style>
+/* VOICE: fresh, calm and health-minded, like a good nutrition app
+   IDEA: the MoodFoods ordering kiosk standing in a bright, clean space
+   PICTURE: the kiosk fills the page; fresh dishes inside
+   COLOUR and TYPE: sage stage, warm-white screen, deep green #12261C, lime #C8E64A accent; Bricolage Grotesque + DM Sans
+   LAYOUT: one device, centred; on a phone the screen fills the page */
+:root{--plum:#12261C;--cream:#FAFAF6;--card:#FFFFFF;--line:#E1E8DF;--lime:#C8E64A;--org:#E8894A;--mute:#5A6B60;--ink:#12261C;--green:#1F7A4D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 18%,rgba(200,230,74,.28),transparent 42%),linear-gradient(rgba(18,38,28,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(18,38,28,.05) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(ellipse at 50% 30%,#FFFFFF 0%,#EEF3EA 50%,#D6E3D1 100%);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.x-decor{position:fixed;pointer-events:none;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);opacity:.9;animation:drift 9s ease-in-out infinite alternate}
+.d1{width:min(42vw,560px);height:min(42vw,560px);left:-110px;top:-120px;--r:-16deg}
+.d2{width:min(40vw,520px);height:min(40vw,520px);right:-120px;bottom:-140px;--r:150deg;animation-delay:-3s}
+.d3{width:min(22vw,280px);height:min(22vw,280px);right:6vw;top:-40px;--r:64deg;opacity:.7;animation-delay:-5s}
+.d4{width:min(24vw,300px);height:min(24vw,300px);left:5vw;bottom:-60px;--r:-118deg;opacity:.75;animation-delay:-7s}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 520px at 50% 50%,rgba(211,238,79,.14),transparent 70%)}
+@keyframes drift{from{transform:rotate(var(--r)) translate(0,0) scale(1)}to{transform:rotate(calc(var(--r) + 6deg)) translate(14px,-18px) scale(1.04)}}
+@media (max-width:900px){.decor,.glow{display:none}}
+.dev{position:relative;width:min(480px,100%);height:min(900px,calc(100vh - 48px));min-height:640px;background:#12261C;border-radius:44px;padding:14px;box-shadow:0 40px 100px rgba(18,38,28,.28),0 0 0 1px rgba(18,38,28,.06)}
+.scr{position:relative;height:100%;background:var(--cream);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 10px}
+.logo{font:800 22px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.5px}.logo i{font-style:normal;color:var(--green)}
+.cartbtn{border:0;background:var(--plum);color:var(--cream);border-radius:999px;padding:10px 16px;font:600 15px "DM Sans",sans-serif;min-height:44px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--lime);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:13px}
+.view{flex:1;overflow-y:auto;padding:8px 22px 22px;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateX(28px)}}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.8px;line-height:1.05;margin:0}
+h1{font-size:40px;font-weight:800}h2{font-size:30px;font-weight:800}
+.sub{color:var(--mute);margin:8px 0 0}.note{font-size:13px;color:var(--mute);text-align:center;padding:8px 16px 12px}
+.btn{width:100%;border:0;border-radius:20px;min-height:56px;font:700 17px "DM Sans",sans-serif;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+button:focus-visible,tr:focus-visible{outline:3px solid #1F7A4D;outline-offset:3px}
+.pri{background:var(--plum);color:var(--cream)}.lime{background:var(--lime);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}.sp{flex:1}
+.foot{padding:14px 22px 18px;border-top:1px solid var(--line);background:var(--cream)}
+</style>
+<div class="dev"><div class="scr" id="scr" aria-live="polite"></div></div>
+<style>
+.hero{height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#EAF5E3 0%,#FAFAF6 55%,#F3F7EC 100%);color:var(--ink);margin:-8px -22px -22px;padding:30px 26px 26px;position:relative;overflow:hidden}
+.hero h1{font-size:50px;position:relative}.hero h1 em{font-style:normal;color:var(--green)}
+.hero .sub{color:var(--mute);font-size:17px;position:relative}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.tile{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;animation:pop .7s cubic-bezier(.2,1.3,.4,1) both}
+.tile img{width:100%;height:100%;object-fit:cover;animation:kb 8s ease-out both}
+.tile span{position:absolute;left:10px;bottom:10px;background:rgba(250,250,246,.92);color:var(--ink);border-radius:99px;padding:4px 10px;font:700 13px "DM Sans"}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes kb{from{transform:scale(1.15)}}
+.opt{width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:22px;padding:16px;margin-top:14px;cursor:pointer;display:flex;gap:16px;align-items:center;font:inherit;color:inherit;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--plum);transform:translateY(-2px)}.opt.hl{background:var(--lime);border-color:var(--lime)}
+.opt strong{display:block;font:800 22px/1.1 "Bricolage Grotesque",sans-serif}.opt span span{color:var(--mute)}.opt.hl span span{color:#3D4A06}
+.thumb{flex:none;width:84px;height:84px;border-radius:18px;object-fit:cover}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.goal{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:16px;min-height:104px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:all .2s}
+.goal strong{display:block;font:800 19px/1.1 "Bricolage Grotesque",sans-serif;margin-top:8px}.goal small{color:var(--mute);font-size:13px}
+.goal[aria-pressed=true]{background:var(--plum);color:var(--cream);border-color:var(--plum);transform:scale(1.02)}.goal[aria-pressed=true] small{color:#C9D9CE}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lbl{font-weight:700;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+input[type=range]{width:100%;accent-color:#1F7A4D;height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font:600 15px "DM Sans";cursor:pointer;color:var(--ink);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.chip.al[aria-pressed=true]{background:#FDE7DB;border-color:var(--org);color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -22px 14px;padding:0 22px 4px}.tabs .chip{scroll-snap-align:start;flex:none}
+.bar{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.tag{background:var(--plum);color:var(--lime);border-radius:999px;padding:6px 12px;font:700 13px "DM Sans"}.tag.o{background:#FDE7DB;color:#8A3A0A}
+.dish{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;transition:transform .2s,border-color .2s;animation:in .45s both}
+.dish:hover{transform:translateY(-2px);border-color:var(--plum)}.dish.dim{opacity:.5}
+.dish h3{margin:0;font:800 17px/1.15 "Bricolage Grotesque",sans-serif}.dish p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.cu{font:700 11px "DM Sans";text-transform:uppercase;letter-spacing:1px;color:var(--green)}
+.price{font:800 18px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+</style>
+<style>
+.phwrap{overflow:hidden;border-radius:24px;margin-top:12px}.photo{display:block;width:100%;height:220px;object-fit:cover;animation:kb 7s ease-out both}
+.ch{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;animation:in .4s both}.ch s{color:var(--mute)}
+.ch b,.ex b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:14px}
+.nut{margin-top:16px;background:var(--card);border-radius:20px;padding:16px;border:2px solid var(--line)}
+.ing{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.ing th{text-align:right;color:var(--mute);font-weight:600;padding:6px 4px;font-size:12px}
+.ing th:first-child,.ing td:first-child{text-align:left}
+.ing td{text-align:right;padding:9px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}.ing td:first-child{white-space:normal}
+.ing tr.it{cursor:pointer}.ing tr.it:hover td{background:#F6FAF3}
+.ing tr.new td:first-child::after{content:" new";color:#1F7A4D;font-weight:700;font-size:12px}
+.ing tr.xtra td{background:#F1F8E6}.ing tr.xtra td:first-child::after{content:" extra";color:#1F7A4D;font-weight:700;font-size:12px}
+.ing tr.off td{color:#B5A8BD;text-decoration:line-through}
+.ing tr.tot td{font-weight:800;border-top:2px solid var(--ink);font-size:15px}
+.hp{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:16px;background:#F0F2EE;font-size:14px}.hp.yes{background:#EEF7C8}
+.hp strong{flex:none;font:800 24px "Bricolage Grotesque",system-ui,sans-serif}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.ex{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ex .sp small{display:block;color:var(--mute);font-size:12px}.ex .name{font-weight:700;font-size:15px}
+.ex.sug .name::after{content:" suggested";color:#1F7A4D;font-size:12px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.qty b{min-width:18px;text-align:center}
+details summary{cursor:pointer;font-weight:700;padding:12px 0 4px;min-height:44px}
+.nrow{margin:10px 0}.nrow .row{font-size:14px;font-weight:600}
+.track{height:12px;background:#EDF2EA;border-radius:99px;overflow:hidden;margin-top:6px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.was{background:#C9D9CE}.now{background:var(--plum)}.legend{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pay{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.nfc{width:200px;height:200px;border-radius:50%;background:var(--plum);display:grid;place-items:center;position:relative}
+.nfc::before,.nfc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid var(--lime);opacity:0;animation:wave 1.8s ease-out infinite}.nfc::after{animation-delay:.9s}
+@keyframes wave{from{transform:scale(.85);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.spin{width:64px;height:64px;border-radius:50%;border:6px solid #EDF2EA;border-top-color:var(--plum);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.ok{width:120px;height:120px;border-radius:50%;background:var(--lime);display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.ok path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .35s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.ticket{width:100%;background:#fff;border-radius:6px;padding:16px 18px;text-align:left;font:13px/1.5 ui-monospace,Menlo,monospace;box-shadow:0 10px 30px rgba(18,38,28,.12);animation:print 1s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes print{from{transform:translateY(40px);opacity:0}}
+.empty{text-align:center;color:var(--mute);padding:60px 10px}
+@media (max-width:520px){body{padding:0;align-items:stretch}.dev{width:100%;height:100vh;min-height:0;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}h1{font-size:34px}.hero h1{font-size:42px}}
+</style>
+<script>
+{
+const ING={
+ wings:['Hot wings (4)',26,10,20,['gluten']],tenders:['Crispy tenders (3)',30,18,14,['gluten']],nuggets:['Nuggets (6)',16,16,14,['gluten']],
+ popcorn:['Popcorn chicken',20,18,16,['gluten']],grilled:['Grilled chicken',34,0,4,[]],plant:['Plant-based tenders',15,22,12,['gluten']],
+ bun:['Brioche bun',7,38,4,['gluten','dairy']],lettom:['Lettuce & tomato',1,3,0,[]],cheese:['Cheese slice',4,1,5,['dairy']],
+ mayo:['Mayo',0,1,15,[]],light:['Light yoghurt sauce',2,3,2,['dairy']],bbq:['BBQ sauce',0,14,0,[]],hot:['Hot sauce',0,1,0,[]],
+ fries:['Fries',4,42,16,[]],smallfries:['Small fries',2,21,8,[]],salad:['Side salad',2,6,0,[]],coleslaw:['Coleslaw',1,10,8,[]],corn:['Corn',3,19,2,[]],
+ spaghetti:['Spaghetti',12,62,2,['gluten']],courgetti:['Courgette noodles',2,6,0,[]],bolo:['Bolognese sauce',14,10,12,[]],tomato:['Tomato sauce',2,8,2,[]],
+ lasagna:['Lasagna sheets',9,46,2,['gluten']],courgslice:['Courgette slices',2,6,0,[]],bechamel:['Béchamel',3,7,8,['dairy','gluten']],
+ mozz:['Mozzarella',9,1,8,['dairy']],parm:['Parmesan',5,0,4,['dairy']],tortilla:['Flour tortilla',8,50,7,['gluten']],lettucewrap:['Lettuce wrap',1,2,0,[]],
+ rice:['Rice',4,42,1,[]],caulirice:['Cauliflower rice',2,5,0,[]],beans:['Black beans',8,20,1,[]],salsa:['Salsa',1,4,0,[]],guac:['Guacamole',1,4,7,[]],
+ sourcream:['Sour cream',1,1,6,['dairy']],cheddar:['Cheddar',7,0,10,['dairy']],chips:['Tortilla chips',4,38,14,[]],
+ gochujang:['Gochujang glaze',1,14,1,[]],teriyaki:['Teriyaki glaze',1,12,0,[]],veg:['Stir-fried vegetables',2,8,3,[]],
+ mac:['Mac & cheese',14,52,16,['gluten','dairy']],caulicheese:['Cauliflower cheese',10,10,14,['dairy']],
+ tzatziki:['Tzatziki',2,2,4,['dairy']],eggs:['Boiled eggs (2)',12,1,10,[]],edamame:['Edamame',11,9,5,[]],feta:['Feta',4,1,6,['dairy']],greekveg:['Greek salad vegetables',2,8,4,[]]
+};
+for(const k in ING){const a=ING[k];ING[k]={n:a[0],p:a[1],c:a[2],f:a[3],al:a[4],k:a[1]*4+a[2]*4+a[3]*9}}
+const CUISINES={med:'Mediterranean',asian:'Asian',italian:'Italian',mexican:'Mexican',american:'American',classic:'Classics'};
+const DISHES=[
+ {id:'wings',cu:'classic',name:'Hot wings box',img:'wings',price:7.9,ing:['wings','fries','bbq']},
+ {id:'tenders',cu:'classic',name:'Crispy tenders box',img:'tenders',price:8.5,ing:['tenders','fries','mayo']},
+ {id:'nuggets',cu:'classic',name:'Nuggets box',img:'nuggets',price:6.9,ing:['nuggets','fries','bbq']},
+ {id:'burger',cu:'classic',name:'Crispy chicken burger',img:'burger',price:9.5,ing:['bun','tenders','lettom','cheese','mayo','fries']},
+ {id:'spag',cu:'italian',name:'Spaghetti bolognese & hot tenders',img:'spag',price:11.9,ing:['spaghetti','bolo','tenders','hot','parm']},
+ {id:'lasagna',cu:'italian',name:'Crispy chicken lasagna',img:'lasagna',price:12.5,ing:['lasagna','tomato','popcorn','bechamel','mozz']},
+ {id:'parm',cu:'italian',name:'Chicken parm burger',img:'parm',price:10.9,ing:['bun','tenders','tomato','mozz','parm','fries']},
+ {id:'burrito',cu:'mexican',name:'Crispy chicken burrito',img:'burrito',price:10.9,ing:['tortilla','tenders','rice','beans','salsa','cheddar','sourcream']},
+ {id:'nachos',cu:'mexican',name:'Nugget nachos',img:'nachos',price:9.5,ing:['chips','nuggets','cheddar','salsa','guac','sourcream']},
+ {id:'quesadilla',cu:'mexican',name:'Tenders quesadilla',img:'quesadilla',price:9.9,ing:['tortilla','tenders','cheddar','salsa']},
+ {id:'korean',cu:'asian',name:'Korean glazed wings bowl',img:'korean',price:11.5,ing:['rice','wings','gochujang','veg']},
+ {id:'teriyaki',cu:'asian',name:'Teriyaki tenders bowl',img:'teriyaki',price:11.5,ing:['rice','tenders','teriyaki','veg','corn']},
+ {id:'mac',cu:'american',name:'Mac & cheese with popcorn chicken',img:'mac',price:10.5,ing:['mac','popcorn','hot']},
+ {id:'loaded',cu:'american',name:'Loaded fries & popcorn chicken',img:'loaded',price:8.9,ing:['fries','popcorn','cheddar','bbq','sourcream']},
+ {id:'gyros',cu:'med',name:'Grilled chicken gyros wrap',img:'gyros',price:9.9,ing:['tortilla','grilled','tzatziki','lettom']},
+ {id:'greek',cu:'med',name:'Greek salad & grilled chicken',img:'greek',price:10.9,ing:['greekveg','grilled','feta','tzatziki']}
+];
+const RULES={
+ protein:{swap:{mayo:'light',sourcream:'light',fries:'smallfries',bbq:'hot'},add:['grilled'],cost:2.5},
+ healthy:{swap:{tenders:'grilled',popcorn:'grilled',nuggets:'grilled',wings:'grilled',fries:'salad',mayo:'light',sourcream:'light',chips:'salad'},add:[],cost:.5},
+ lowcarb:{swap:{bun:null,tortilla:'lettucewrap',spaghetti:'courgetti',lasagna:'courgslice',rice:'caulirice',fries:'salad',chips:null,mac:'caulicheese',bbq:'hot',teriyaki:'hot',gochujang:'hot',tenders:'grilled',popcorn:'grilled',nuggets:'grilled',wings:'grilled'},add:[],cost:0},
+ veggie:{swap:{wings:'plant',tenders:'plant',nuggets:'plant',popcorn:'plant',grilled:'plant',bolo:'tomato'},add:[],cost:0}
+};
+const AVOID={gluten:{bun:null,tortilla:'lettucewrap',spaghetti:'courgetti',lasagna:'courgslice',tenders:'grilled',popcorn:'grilled',nuggets:'grilled',wings:'grilled',plant:'grilled',bechamel:null,mac:'BLOCK'},
+ dairy:{cheese:null,mozz:null,parm:null,cheddar:null,sourcream:'salsa',light:'salsa',tzatziki:'salsa',feta:null,bechamel:null,mac:'BLOCK',caulicheese:'BLOCK',bun:'BLOCK'}};
+const EXTRAS=[['grilled',2.5,['protein','healthy','lowcarb']],['eggs',1.5,['protein','lowcarb','veggie']],['beans',1,['protein','veggie','healthy']],['edamame',1.5,['protein','healthy','veggie']],['tenders',2.5,['classic']],['wings',2.9,['classic']],['plant',2.5,['veggie']],
+ ['salad',1.5,['healthy','lowcarb','veggie']],['veg',1.5,['healthy','lowcarb','veggie']],['corn',1.5,['healthy','veggie']],['guac',1.5,['lowcarb','veggie']],
+ ['light',.5,['protein','healthy','lowcarb']],['hot',.3,['lowcarb','classic']],['coleslaw',1.5,['classic']],['cheddar',1,['classic']],
+ ['bbq',.5,['classic']],['mayo',.5,['classic']],['fries',2.5,['classic']]];
+function adapt(d,goal,avoid){
+ let ing=[...d.ing],ch=[],cost=0,blocked=false;
+ const apply=sw=>{ing=ing.map(x=>{if(!(x in sw))return x;const t=sw[x];if(t==='BLOCK'){blocked=true;return x}ch.push(t?[ING[x].n,ING[t].n]:[ING[x].n,null]);return t}).filter(Boolean)};
+ if(goal&&RULES[goal]){const r=RULES[goal];apply(r.swap);for(const a of r.add){ing.push(a);ch.push([null,ING[a].n])}cost=r.cost}
+ for(const a of avoid||[])apply(AVOID[a]);
+ return {ing,ch,price:+(d.price+cost).toFixed(2),blocked};
+}
+function total(ing){const t={p:0,c:0,f:0,k:0};for(const x of ing)for(const m in t)t[m]+=ING[x][m];t.share=t.k?Math.round(t.p*4/t.k*100):0;return t}
+
+
+const S={view:'start',mode:'adapt',goal:'healthy',budget:16,avoid:[],cu:'all',dish:null,removed:[],extras:{},cart:[],order:0,last:[]};
+const scr=document.getElementById('scr');
+const GOALS={protein:['High protein','More protein, fewer empty carbs','#D3EE4F'],healthy:['Healthy','Grilled, lighter, more veg','#8FD19E'],lowcarb:['Low carb','No bread, rice or fries','#F6C177'],veggie:['Veggie','Plant-based chicken','#C9B6E4']};
+const AL={gluten:'Gluten',dairy:'Dairy'};
+const eur=n=>'€'+n.toFixed(2);
+const CUO=Object.keys(CUISINES);
+const sorted=()=>{const L=DISHES.map(d=>({d,t:total(ver(d).ing)}));if(S.mode!=='adapt')return L.sort((a,b)=>CUO.indexOf(a.d.cu)-CUO.indexOf(b.d.cu)).map(x=>x.d);const f={protein:x=>-x.t.share,healthy:x=>x.t.k,lowcarb:x=>x.t.c,veggie:x=>x.t.k}[S.goal];const late=x=>['classic','american'].includes(x.d.cu)||['nachos','parm','lasagna'].includes(x.d.id)?1e6:0;return L.sort((a,b)=>(f(a)+late(a))-(f(b)+late(b))).map(x=>x.d)};
+const ver=d=>adapt(d,S.mode==='adapt'?S.goal:null,S.avoid);
+const live=v=>v.ing.filter((x,i)=>!S.removed.includes(i));
+const exList=()=>Object.entries(S.extras).filter(([k,q])=>q>0);
+const exPrice=()=>exList().reduce((a,[k,q])=>a+EXTRAS.find(e=>e[0]===k)[1]*q,0);
+const withEx=v=>live(v).concat(exList().flatMap(([k,q])=>Array(q).fill(k)));
+const top=()=>`<div class="top"><div class="logo">Mood<i>Foods</i></div>${['start','done','paying'].includes(S.view)?'<span class="sub" style="margin:0;font-size:13px">Demo restaurant</span>':`<button class="cartbtn" data-go="cart">Order <b>${S.cart.reduce((a,b)=>a+b.q,0)}</b></button>`}</div>`;
+const chg=c=>c[0]&&c[1]?`<s>${c[0]}</s> → ${c[1]}`:c[1]?`Add ${c[1].toLowerCase()}`:`No ${c[0].toLowerCase()}`;
+const delta=k=>{const g=ING[k];return `+${g.p} g protein · +${g.c} g carbs · +${g.f} g fat · ${g.k} kcal`};
+const V={
+ start:()=>`<div class="view"><div class="hero"><div><h1>Eat what<br><em>fits you.</em></h1><p class="sub">The menu you know, adapted to your goal in a few taps: high protein, healthy, low carb or veggie. Every ingredient’s macros, shown.</p></div>
+  <div class="tiles">${[['greek','Healthy'],['spag_lowcarb','Low carb'],['gyros','High protein'],['spag_veggie','Veggie']].map((t,i)=>`<div class="tile" style="animation-delay:${.15+i*.1}s"><img src="k_${t[0]}.jpg" alt=""><span>${t[1]}</span></div>`).join('')}</div>
+  <button class="btn lime" data-go="mode">Touch to start</button></div></div>`,
+ mode:()=>`<div class="view"><h1>How would you like to order?</h1><p class="sub">You can switch at any time.</p>
+  <button class="opt" data-mode="classic"><img class="thumb" src="k_spag.jpg" alt="Spaghetti bolognese with sliced chicken" style="width:64px;height:64px"><span><strong>Classic menu</strong><span>Dishes exactly as the kitchen makes them</span></span></button>
+  <button class="opt hl" data-mode="adapt"><img class="thumb" src="k_greek.jpg" alt="Greek salad with grilled chicken" style="width:64px;height:64px"><span><strong>Adapt it for me</strong><span>Pick a goal, a budget and allergens</span></span></button></div>`,
+ goals:()=>`<div class="view"><h2>Pick your goal</h2><p class="sub">We only suggest swaps this restaurant has approved.</p>
+  <div class="goals">${Object.entries(GOALS).map(([k,g])=>`<button class="goal" data-goal="${k}" aria-pressed="${S.goal===k}"><span class="dot" style="background:${g[2]}"></span><strong>${g[0]}</strong><small>${g[1]}</small></button>`).join('')}</div>
+  <div class="lbl"><label for="bud">Budget per dish</label><span id="bv">${eur(S.budget)}</span></div><input id="bud" type="range" min="7" max="18" step="0.5" value="${S.budget}">
+  <div class="lbl"><span>I avoid</span><span class="sub" style="margin:0;font-weight:400;font-size:14px">optional</span></div>
+  <div class="chips">${Object.entries(AL).map(([k,n])=>`<button class="chip al" data-al="${k}" aria-pressed="${S.avoid.includes(k)}">${n}</button>`).join('')}</div></div>
+  <div class="foot"><button class="btn pri" data-go="menu">Show my menu</button></div>`,
+ menu:()=>`<div class="view"><h2>${S.mode==='adapt'?'Your menu':'Classic menu'}</h2>
+  <div class="bar">${S.mode==='adapt'?`<span class="tag">${GOALS[S.goal][0]}</span><span class="tag o">Up to ${eur(S.budget)}</span>${S.avoid.map(a=>`<span class="tag o">No ${AL[a].toLowerCase()}</span>`).join('')}<button class="chip" data-go="goals">Change</button>`:`<button class="chip" data-mode="adapt">Adapt it for me</button>`}</div>
+  <div class="tabs" role="tablist">${[['all','All'],...Object.entries(CUISINES)].map(([k,n])=>`<button class="chip" role="tab" data-cu="${k}" aria-pressed="${S.cu===k}">${n}</button>`).join('')}</div>
+  ${sorted().filter(d=>S.cu==='all'||d.cu===S.cu).map((d,i)=>{const v=ver(d),t=total(v.ing),over=S.mode==='adapt'&&v.price>S.budget;return `<button class="dish${over||v.blocked?' dim':''}" data-dish="${d.id}" style="animation-delay:${i*.05}s"><img class="thumb" src="k_${d.img}.jpg" alt="${d.name}"><span class="sp"><span class="cu">${CUISINES[d.cu]}</span><h3>${d.name}</h3><p>${v.blocked?'Can’t be made for your allergens · ':over?'Over your budget · ':''}${t.k} kcal · ${t.p} g protein · ${t.c} g carbs</p></span><span class="price">${eur(v.price)}</span></button>`}).join('')}
+  <p class="note">Demo menu. Prices and macros are illustrative estimates.${S.mode==='adapt'?' Sorted for your goal.':''}</p></div>`,
+ dish:()=>{const d=DISHES.find(x=>x.id===S.dish),v=ver(d),base=total(d.ing),all=withEx(v),t=total(all),hp=t.share>=20,price=v.price+exPrice();
+  const tag=S.mode==='adapt'?S.goal:'classic';const sug=EXTRAS.filter(e=>e[2].includes(tag)),more=EXTRAS.filter(e=>!e[2].includes(tag));
+  const exRow=(e,s)=>`<div class="ex${s?' sug':''}"><div class="sp"><span class="name">${ING[e[0]].n}</span><small>${delta(e[0])} · +${eur(e[1])}</small></div><div class="qty"><button data-ex="${e[0]}" data-d="-1" aria-label="Remove one ${ING[e[0]].n}">−</button><b>${S.extras[e[0]]||0}</b><button data-ex="${e[0]}" data-d="1" aria-label="Add one ${ING[e[0]].n}">+</button></div></div>`;
+  return `<div class="view"><button class="chip" data-go="menu">← Back</button>
+  <div class="phwrap"><img class="photo" src="k_${d.img}.jpg" alt="${d.name}"></div>
+  <div class="row" style="margin-top:14px;align-items:flex-start"><div class="sp"><span class="cu">${CUISINES[d.cu]}</span><h2>${d.name}</h2><p class="sub" style="margin-top:4px">${S.mode==='adapt'?GOALS[S.goal][0]+' version':'Classic'}</p></div><span class="price" style="font-size:24px">${eur(price)}</span></div>
+  ${v.blocked?`<p class="nut">This dish can’t be made without ${S.avoid.map(a=>AL[a].toLowerCase()).join(' or ')}. Please pick another dish or ask a member of staff.</p>`:''}
+  ${v.ch.length?`<div style="margin-top:8px">${v.ch.map((c,i)=>`<div class="ch" style="animation-delay:${.15+i*.1}s"><b>✓</b><span>${chg(c)}</span></div>`).join('')}</div>`:''}
+  <div class="nut"><div class="row"><strong class="sp">Add extras</strong><span class="sub" style="margin:0;font-size:13px">${S.mode==='adapt'?'Picked for '+GOALS[S.goal][0].toLowerCase():'Popular'}</span></div>
+  ${sug.map(e=>exRow(e,1)).join('')}
+  <details><summary>More extras (${more.length})</summary>${more.map(e=>exRow(e,0)).join('')}</details></div>
+  <div class="nut"><div class="row"><strong class="sp">What’s inside</strong><span class="sub" style="margin:0;font-size:13px">per portion</span></div>
+  <table class="ing"><tr><th>Ingredient</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>kcal</th></tr>
+  ${v.ing.map((x,i)=>{const g=ING[x];return `<tr class="it${d.ing.includes(x)?'':' new'}${S.removed.includes(i)?' off':''}" data-rm="${i}" tabindex="0"><td>${g.n}</td><td>${g.p} g</td><td>${g.c} g</td><td>${g.f} g</td><td>${g.k}</td></tr>`}).join('')}
+  ${exList().map(([k,q])=>{const g=ING[k];return `<tr class="xtra"><td>${q>1?q+'× ':''}${g.n}</td><td>${g.p*q} g</td><td>${g.c*q} g</td><td>${g.f*q} g</td><td>${g.k*q}</td></tr>`}).join('')}
+  <tr class="tot"><td>Total</td><td>${t.p} g</td><td>${t.c} g</td><td>${t.f} g</td><td>${t.k}</td></tr></table>
+  <p class="hint">Tap an ingredient to remove it. Totals update as you go.</p>
+  <div class="hp${hp?' yes':''}"><strong>${t.share}%</strong><span>of the energy comes from protein. ${hp?'Counts as high protein under the EU rule (at least 20%).':'Below the EU high-protein threshold of 20%.'}</span></div></div>
+  <div class="nut"><div class="row"><strong class="sp">Compared with the classic</strong><div class="legend"><span><span class="dot was"></span> Classic</span><span><span class="dot now"></span> Yours</span></div></div>
+  ${[['Protein','p',120,' g'],['Carbs','c',150,' g'],['Fat','f',80,' g'],['Energy','k',1500,' kcal']].map(([n,k,mx,u])=>`<div class="nrow"><div class="row"><span class="sp">${n}</span><span>${base[k]} → <b>${t[k]}${u}</b></span></div><div class="track"><i class="was" style="width:0" data-w="${Math.min(100,base[k]/mx*100)}"></i></div><div class="track"><i class="now" style="width:0" data-w="${Math.min(100,t[k]/mx*100)}"></i></div></div>`).join('')}</div>
+  <p class="note">Contains: ${[...new Set(all.flatMap(x=>ING[x].al))].map(a=>AL[a]).join(', ')||'neither gluten nor dairy'}. Allergen data is confirmed by the restaurant.</p></div>
+  <div class="foot"><button class="btn lime" data-add ${v.blocked?'disabled style="opacity:.5"':''}>Add to order · ${eur(price)}</button></div>`},
+ cart:()=>{const tt=S.cart.reduce((a,b)=>a+b.price*b.q,0);return `<div class="view"><button class="chip" data-go="menu">← Keep ordering</button><h2 style="margin-top:14px">Your order</h2>
+  ${S.cart.length?S.cart.map((c,i)=>`<div class="line"><div><strong>${c.name}</strong><div class="sub" style="margin:2px 0 0;font-size:14px">${c.label} · ${c.t.k} kcal · ${c.t.p} g protein${c.ex.length?' · '+c.ex.join(', '):''}</div></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="One less">−</button><b>${c.q}</b><button data-q="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join('')+`<div class="line" style="border:0;font:800 22px 'Bricolage Grotesque',system-ui,sans-serif"><span>Total</span><span>${eur(tt)}</span></div>`:`<p class="empty">Your order is empty.<br>Add a dish from the menu.</p>`}</div>
+  ${S.cart.length?`<div class="foot"><button class="btn pri" data-go="paying">Pay ${eur(tt)}</button></div>`:''}`},
+ paying:()=>{const tt=S.cart.reduce((a,b)=>a+b.price*b.q,0);return `<div class="view"><div class="pay"><p class="sub" style="margin:0">Total to pay</p><h1>${eur(tt)}</h1><div class="nfc"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#D3EE4F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6.5a8 8 0 0 1 0 11M12 4a11.5 11.5 0 0 1 0 16M5 9a4 4 0 0 1 0 6"/></svg></div><p><strong>Tap your card or phone on the reader</strong></p><button class="btn lime" data-tap style="max-width:320px">Simulate a tap</button><button class="chip" data-go="cart">Cancel</button><p class="note">Demo only. No real payment is made.</p></div></div>`},
+ done:()=>`<div class="view"><div class="pay"><div class="ok"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1A0F20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Paid. Thank you!</h1><p class="sub" style="margin:0">Order <b>#${S.order}</b> · ready in about 6 minutes</p>
+  <div class="ticket"><b>KITCHEN TICKET #${S.order}</b><br>${S.last.map(c=>`${c.q}× ${c.name.toUpperCase()} (${c.label})<br>${c.ch.map(x=>'&nbsp;&nbsp;'+(x[0]&&x[1]?x[0]+' → '+x[1]:x[1]?'+ '+x[1]:'– NO '+x[0]).toUpperCase()).join('<br>')}${c.ch.length?'<br>':''}${c.removed.map(r=>'&nbsp;&nbsp;– NO '+r.toUpperCase()).join('<br>')}${c.removed.length?'<br>':''}${c.ex.map(r=>'&nbsp;&nbsp;+ EXTRA '+r.toUpperCase()).join('<br>')}${c.ex.length?'<br>':''}`).join('')}</div>
+  <button class="btn pri" data-go="start">New order</button></div></div>`
+};
+const draw=keep=>{const y=keep&&scr.querySelector('.view')?scr.querySelector('.view').scrollTop:0;const op=keep&&scr.querySelector('details')?scr.querySelector('details').open:false;
+ scr.innerHTML=top()+V[S.view]();const vw=scr.querySelector('.view');if(keep&&vw){vw.style.animation='none';vw.scrollTop=y;const dt=scr.querySelector('details');if(dt)dt.open=op}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>scr.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+ const b=scr.querySelector('#bud');if(b)b.oninput=()=>{S.budget=+b.value;scr.querySelector('#bv').textContent=eur(S.budget)}};
+const act=t=>{const ds=t.dataset;
+ if(ds.go){if(ds.go==='start'){S.cart=[];S.avoid=[];S.mode='adapt';S.cu='all'}S.view=ds.go}
+ else if(ds.mode){S.mode=ds.mode;S.view=ds.mode==='adapt'?'goals':'menu'}
+ else if(ds.goal){S.goal=ds.goal;scr.querySelectorAll('.goal').forEach(g=>g.setAttribute('aria-pressed',g.dataset.goal===S.goal));return}
+ else if(ds.al){const i=S.avoid.indexOf(ds.al);i<0?S.avoid.push(ds.al):S.avoid.splice(i,1);t.setAttribute('aria-pressed',i<0);return}
+ else if(ds.cu){S.cu=ds.cu;draw();scr.querySelector(`[data-cu="${S.cu}"]`).scrollIntoView({inline:'nearest',block:'nearest'});return}
+ else if(ds.dish){S.dish=ds.dish;S.removed=[];S.extras={};S.view='dish'}
+ else if(ds.rm!==undefined){const k=+ds.rm,i=S.removed.indexOf(k);i<0?S.removed.push(k):S.removed.splice(i,1);draw(1);return}
+ else if(ds.ex){S.extras[ds.ex]=Math.max(0,Math.min(5,(S.extras[ds.ex]||0)+ +ds.d));draw(1);return}
+ else if('add' in ds){const d=DISHES.find(x=>x.id===S.dish),v=ver(d);if(v.blocked)return;S.cart.push({name:d.name,label:S.mode==='adapt'?GOALS[S.goal][0]:'Classic',ch:v.ch,removed:S.removed.map(i=>ING[v.ing[i]].n),ex:exList().map(([k,q])=>(q>1?q+'× ':'')+ING[k].n.toLowerCase()),t:total(withEx(v)),price:v.price+exPrice(),q:1});S.view='cart'}
+ else if(ds.q!==undefined){const c=S.cart[+ds.q];c.q+=+ds.d;if(c.q<1)S.cart.splice(+ds.q,1)}
+ else if('tap' in ds){scr.querySelector('.nfc').innerHTML='<div class="spin" role="status" aria-label="Processing"></div>';t.remove();setTimeout(()=>{S.order=40+Math.floor(Math.random()*60);S.last=S.cart;S.cart=[];S.view='done';draw()},1300);return}
+ else return;
+ draw();};
+scr.addEventListener('click',e=>{const t=e.target.closest('button,tr[data-rm]');if(t)act(t)});
+scr.addEventListener('keydown',e=>{const t=e.target.closest('tr[data-rm]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(t)}});
+draw();
+if(window.parent!==window){addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();try{window.parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key}))}catch(x){}}})}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodFoods pitch</title>
+<meta name="claude:search" content="A full-screen web presentation pitching MoodFoods, a student startup concept: an AI ordering kiosk that adapts a restaurant's menu to each customer's goal, tested on a fried-chicken menu. You move through 14 cinematic slides with the arrow keys, buttons or swipes; numbers count up, photos slowly zoom, and the demo slide holds a clickable kiosk prototype. Also called a pitch deck or slideshow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=DM+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VOICE: a cinematic student pitch, confident and warm
+   IDEA: a health-tech product launch; each slide arrives like a new scene
+   PICTURE: the product UI and its data, the live kiosk on the demo slide
+   COLOUR and TYPE: velvet deep green #10241A, lime #C8E64A, warm white #F7F8F2; Bricolage Grotesque, DM Sans, Instrument Serif
+   LAYOUT: one 1920x1080 stage scaled to the window, controls fade in on movement */
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 40%,#173B29,#07130D 75%);overflow:hidden}
+*{box-sizing:border-box}
+</style>
+<style>
+/* MoodFoods — cinematic dark deck. Ink #10241A, cream #F7F8F2, lime #C8E64A, ember #1F7A4D on cream. */
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+@keyframes rise { from { opacity: 0; transform: translateY(48px) } }
+@keyframes blurin { from { opacity: 0; filter: blur(16px); transform: translateY(24px) } }
+@keyframes fadein { from { opacity: 0 } }
+@keyframes fromL { from { opacity: 0; transform: translateX(-90px) } }
+@keyframes fromR { from { opacity: 0; transform: translateX(90px) } }
+@keyframes popT { from { transform: scale(.55) } }
+@keyframes maskup { from { transform: translateY(110%) } }
+@keyframes kb { from { transform: scale(1.18) } }
+@keyframes fill { from { transform: translateX(-101%) } }
+
+section { padding: 128px; background: #10241A; color: #F7F8F2; font-family: 'DM Sans', Arial, sans-serif; display: flex; flex-direction: column; }
+section.cream { background: #F7F8F2; color: #12261C; }
+section.src { padding: 128px 128px 160px; }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; margin: 0; }
+h2 { font-size: 76px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; }
+h3 { font-size: 34px; line-height: 1.15; font-weight: 700; }
+p { font-size: 28px; line-height: 1.4; margin: 0; }
+.acc { color: #C8E64A; }
+.cream .acc { color: #1F7A4D; }
+.mute { color: #A9C2B3; }
+.cream .mute { color: #4F6157; }
+.small { font-size: 24px; }
+.b2 { font-size: 28px; font-weight: 700; }
+.eyebrow { font-size: 24px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; color: #C8E64A; }
+.cream .eyebrow { color: #1F7A4D; }
+.mid { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 88px; line-height: 1; font-weight: 800; color: #C8E64A; letter-spacing: -2px; }
+.source { position: absolute; left: 128px; bottom: 56px; width: 1664px; font-size: 24px; line-height: 1.3; color: #8FA898; }
+.cream .source { color: #4F6157; }
+
+/* chrome: progress line carried across slides by magic move, chapter and page */
+.prog { position: absolute; left: 0; top: 0; height: 8px; background: #C8E64A; }
+.cream .prog { background: #1F7A4D; }
+.chap { position: absolute; left: 128px; top: 44px; width: 900px; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: #8FA898; }
+.cream .chap { color: #5F7366; }
+.pg { position: absolute; left: 1592px; top: 44px; width: 200px; text-align: right; font-size: 24px; color: #8FA898; font-variant-numeric: tabular-nums; }
+.cream .pg { color: #5F7366; }
+
+/* motion */
+.r, .rise2 { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 120ms + 150ms); }
+.b { animation: blurin 1.1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 120ms + 150ms); }
+.l { animation: fromL .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 110ms + 150ms); }
+.rr { animation: fromR .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 110ms + 150ms); }
+.pp { animation: popT .9s cubic-bezier(.2,1.45,.4,1) both, fadein .5s ease both; animation-delay: calc(var(--i,0) * 110ms + 150ms); }
+.mask { overflow: hidden; }
+.mask h1, .mask h2 { animation: maskup 1.1s cubic-bezier(.2,.8,.2,1) both; animation-delay: .2s; }
+.kb { animation: kb 14s cubic-bezier(.15,.6,.2,1) both; }
+.n { animation: count 1.6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 140ms + 400ms); }
+
+/* 1 cover */
+.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.scrim-l { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(16,36,26,.97) 0%, rgba(16,36,26,.88) 34%, rgba(16,36,26,.35) 66%, rgba(16,36,26,.12) 100%); }
+.scrim-b { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(16,36,26,.85) 0%, rgba(16,36,26,0) 42%); }
+.cover { width: 1180px; height: 824px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.cover h1 { font-size: 168px; line-height: 1; font-weight: 800; letter-spacing: -6px; }
+.lead { font-size: 40px; line-height: 1.3; width: 960px; }
+.pills { display: flex; flex-direction: row; gap: 16px; }
+.pill { font-size: 26px; font-weight: 700; padding: 12px 26px; border-radius: 40px; border: 2px solid rgba(246,241,232,.45); }
+.pill-on { background: #C8E64A; color: #12261C; border: 2px solid #C8E64A; }
+
+/* 2 hook */
+.hookrow { display: flex; flex-direction: row; gap: 64px; align-items: center; height: 792px; }
+.hookcol { width: 1000px; display: flex; flex-direction: column; gap: 28px; }
+.giant { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 300px; line-height: .9; font-weight: 800; color: #C8E64A; letter-spacing: -10px; animation: count 1.8s cubic-bezier(.2,.8,.2,1) both, fadein .6s ease both; animation-delay: .35s; }
+.statement { font-size: 44px; line-height: 1.3; font-weight: 500; }
+
+/* 3 problem */
+.pcards { display: flex; flex-direction: row; gap: 32px; margin-top: 48px; }
+.pcard { flex: 1; background: #FFFFFF; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.fr { display: flex; flex-direction: row; gap: 32px; margin-top: 32px; }
+.frstat { flex: 1; background: #12261C; color: #F7F8F2; border-radius: 28px; padding: 28px 36px; display: flex; flex-direction: row; align-items: center; gap: 28px; }
+.frstat .mid { min-width: 210px; }
+
+/* 4 facts */
+.tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 48px; }
+.tile { background: #1A3326; border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.tile-on { background: #C8E64A; color: #12261C; border: 1px solid #C8E64A; }
+.tnum { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 96px; line-height: 1; font-weight: 800; color: #C8E64A; letter-spacing: -2px; }
+.tile-on .tnum { color: #12261C; }
+
+/* 5 solution */
+.ways { display: flex; flex-direction: row; gap: 40px; margin-top: 40px; }
+.way { flex: 1; border-radius: 32px; overflow: hidden; background: #1A3326; border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; }
+.way-on { background: #C8E64A; color: #12261C; border: 1px solid #C8E64A; }
+.wimg { height: 330px; overflow: hidden; }
+.wimg img { width: 812px; height: 330px; object-fit: cover; }
+.wtxt { padding: 30px 40px 34px; display: flex; flex-direction: column; gap: 10px; }
+.dim { color: #3D4A06; }
+.tick { font-weight: 600; }
+.promise { font-size: 34px; font-weight: 600; margin-top: 36px; }
+
+/* 6 demo */
+.bezel { position: absolute; left: 1196px; top: 100px; width: 600px; height: 852px; border-radius: 48px; background: #12261C; box-shadow: 0 30px 120px rgba(200,230,74,.22); animation: fadein 1s ease both; animation-delay: .2s; }
+.democol { width: 960px; height: 824px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.dsteps { display: flex; flex-direction: column; gap: 20px; }
+.dstep { display: flex; flex-direction: row; gap: 24px; align-items: center; }
+.dnum { width: 64px; height: 64px; flex-shrink: 0; border-radius: 32px; background: #C8E64A; color: #12261C; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 30px; font-weight: 800; line-height: 64px; text-align: center; }
+.cta { align-self: flex-start; background: #C8E64A; color: #12261C; font-size: 30px; font-weight: 700; padding: 20px 36px; border-radius: 40px; }
+.cta a { color: #12261C; text-decoration: none; }
+
+/* 7 how */
+.phases { display: flex; flex-direction: row; gap: 32px; margin-top: 44px; }
+.phase { width: 1240px; font-size: 26px; font-weight: 700; }
+.phase-live { width: 392px; color: #1F7A4D; }
+.track { height: 8px; border-radius: 4px; background: #DDE6D8; overflow: hidden; margin-top: 12px; }
+.fill { height: 8px; width: 1664px; background: #12261C; animation: fill 2.2s cubic-bezier(.4,0,.2,1) both; animation-delay: .5s; }
+.hsteps { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 28px; }
+.hcard { background: #FFFFFF; border-radius: 28px; padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.hcard-on { background: #C8E64A; }
+.hart { display: flex; flex-direction: row; justify-content: center; }
+
+/* 8 kfc + 14 next: photo on the right */
+.side { position: absolute; left: 960px; top: 0; width: 1040px; height: 1080px; object-fit: cover; }
+.side-scrim { position: absolute; left: 960px; top: 0; width: 560px; height: 1080px; background: linear-gradient(90deg, #10241A 0%, rgba(16,36,26,0) 100%); }
+.kcol { width: 700px; height: 792px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.kstats { display: flex; flex-direction: column; gap: 20px; }
+.kstat { background: rgba(26,51,38,.95); border: 1px solid rgba(255,255,255,.1); border-radius: 24px; padding: 24px 32px; display: flex; flex-direction: row; align-items: center; gap: 28px; }
+.kstat .mid { font-size: 72px; min-width: 260px; }
+
+/* 9 cuisines */
+.ctiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 32px; }
+.ctile { position: relative; height: 290px; border-radius: 28px; overflow: hidden; }
+.ctile img { width: 536px; height: 290px; object-fit: cover; }
+.cscrim { position: absolute; left: 0; top: 80px; width: 536px; height: 210px; background: linear-gradient(0deg, rgba(16,36,26,.92) 0%, rgba(16,36,26,0) 100%); }
+.ccu { position: absolute; left: 28px; top: 160px; width: 480px; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: #C8E64A; }
+.cname { position: absolute; left: 28px; top: 192px; width: 480px; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 32px; line-height: 1.15; font-weight: 700; color: #F7F8F2; }
+
+/* 10 goals */
+.gcards { display: flex; flex-direction: row; gap: 24px; margin-top: 32px; }
+.gcard { flex: 1; background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+.gcard-on { background: #12261C; color: #F7F8F2; box-shadow: 0 0 0 4px #C8E64A; }
+.gimg { height: 240px; overflow: hidden; }
+.gimg img { width: 314px; height: 240px; object-fit: cover; }
+.gtxt { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+.grow { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; }
+.grow h3 { font-size: 28px; }
+.gprice { font-size: 24px; font-weight: 700; }
+.gk { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 800; }
+.mrow { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.ml { width: 84px; font-size: 24px; }
+.mtrk { flex: 1; height: 12px; border-radius: 6px; background: #E6EDE2; overflow: hidden; }
+.gcard-on .mtrk { background: rgba(255,255,255,.16); }
+.mfill { height: 12px; background: #12261C; animation: fill 1.4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 140ms + 700ms); }
+.gcard-on .mfill { background: #C8E64A; }
+.mv { width: 66px; text-align: right; font-size: 24px; font-weight: 700; }
+
+/* 11 macros */
+.mrowwrap { display: flex; flex-direction: row; gap: 48px; margin-top: 32px; }
+.table { width: 1080px; display: flex; flex-direction: column; }
+.trow { display: flex; flex-direction: row; align-items: center; padding: 11px 20px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.tn { flex: 1; font-size: 26px; }
+.tv { width: 120px; text-align: right; font-size: 26px; font-variant-numeric: tabular-nums; }
+.thead .tn, .thead .tv { font-size: 24px; font-weight: 700; color: #A9C2B3; }
+.trow-new { background: rgba(200,230,74,.12); }
+.badge { color: #C8E64A; font-weight: 700; }
+.ttot { border-bottom: 1px solid rgba(255,255,255,0); border-top: 3px solid #F7F8F2; }
+.ttot .tn, .ttot .tv { font-size: 30px; font-weight: 800; }
+.share { flex: 1; background: #1A3326; border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; }
+.share .mid { font-size: 64px; }
+.strk { position: relative; width: 462px; height: 28px; border-radius: 14px; background: rgba(255,255,255,.1); overflow: hidden; }
+.sfill2 { position: absolute; left: 0; top: 0; width: 323px; height: 28px; background: #C8E64A; animation: fill 1.6s cubic-bezier(.2,.8,.2,1) both; animation-delay: .9s; }
+.sfill1 { position: absolute; left: 0; top: 0; width: 249px; height: 28px; background: rgba(16,36,26,.45); }
+.smark { position: absolute; left: 184px; top: 0; width: 4px; height: 28px; background: #F7F8F2; }
+.sug { font-size: 28px; font-weight: 600; }
+
+/* 12 market */
+.mtop { display: flex; flex-direction: row; gap: 32px; margin-top: 40px; }
+.mstat { width: 640px; background: #C8E64A; color: #12261C; border-radius: 28px; padding: 28px 36px; display: flex; flex-direction: row; align-items: center; gap: 28px; }
+.mstat .mid { color: #12261C; font-size: 72px; white-space: nowrap; }
+.mstat p { font-size: 26px; }
+.mtarget { flex: 1; background: #1A3326; border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 28px 36px; display: flex; flex-direction: column; gap: 10px; }
+.crows { margin-top: 28px; display: flex; flex-direction: column; }
+.crow { display: flex; flex-direction: row; gap: 32px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.1); align-items: flex-start; }
+.cn { width: 460px; display: flex; flex-direction: column; gap: 2px; }
+.cw { width: 520px; font-size: 26px; }
+.cd { flex: 1; font-size: 26px; }
+.chead .cn, .chead .cw, .chead .cd { font-size: 24px; font-weight: 700; }
+
+/* 13 model */
+.mcols { display: flex; flex-direction: row; gap: 64px; margin-top: 44px; }
+.prices { width: 700px; display: flex; flex-direction: column; gap: 20px; }
+.price { background: #FFFFFF; border-radius: 24px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
+.price-on { background: #12261C; color: #F7F8F2; }
+.price-on .mute { color: #A9C2B3; }
+.bench { flex: 1; display: flex; flex-direction: column; }
+.brow { display: flex; flex-direction: row; gap: 16px; padding: 18px 0; border-bottom: 1px solid #D6E0D2; }
+.brow p { flex: 1; font-size: 26px; }
+.bhead p { font-size: 24px; font-weight: 700; }
+.why { margin-top: 28px; font-size: 26px; }
+
+/* 14 next */
+.ncol { width: 860px; display: flex; flex-direction: column; gap: 26px; }
+.ncols { display: flex; flex-direction: row; gap: 40px; }
+.nc { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.nitem { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid rgba(246,241,232,.25); padding-top: 14px; }
+.nitem .mute { font-size: 26px; }
+.closing { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 58px; line-height: 1.1; color: #C8E64A; }
+
+.ncol .mask h2 { font-size: 68px; }
+.nitem .b2 { font-size: 26px; }
+
+/* health-tech additions */
+.glow { position: absolute; left: 1080px; top: 60px; width: 760px; height: 760px; background: #C8E64A; opacity: .10; filter: blur(20px); border-radius: 50%; }
+.cover { width: 920px; }
+.cover h1 { font-size: 168px; }
+.lead { width: 900px; }
+.cmock { position: absolute; left: 1200px; top: 150px; width: 520px; box-sizing: border-box; background: #FAFAF6; color: #12261C; border-radius: 40px; padding: 32px; border: 14px solid #1F3B2C; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 100px rgba(0,0,0,.35); }
+.cm-top { display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
+.cm-logo { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 28px; font-weight: 800; }
+.cm-tag { font-size: 24px; font-weight: 700; background: #12261C; color: #C8E64A; padding: 4px 16px; border-radius: 20px; }
+.cm-h { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 40px; font-weight: 800; }
+.cm-dish { display: flex; flex-direction: row; gap: 18px; align-items: center; background: #FFFFFF; border: 2px solid #E1E8DF; border-radius: 22px; padding: 12px; }
+.cm-img { width: 110px; height: 110px; border-radius: 16px; object-fit: cover; }
+.cm-txt { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.cm-n { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.cm-s { font-size: 24px; color: #5A6B60; }
+.cm-bar { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.cm-l { width: 100px; font-size: 24px; }
+.cm-trk { flex: 1; height: 14px; border-radius: 7px; background: #E6EDE2; overflow: hidden; }
+.cm-fill { height: 14px; background: #1F7A4D; animation: fill 1.4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 140ms + 500ms); }
+.cm-fill2 { background: #A9C2B3; }
+.cm-share { align-self: flex-start; font-size: 24px; font-weight: 700; background: #EEF7C8; padding: 8px 16px; border-radius: 14px; }
+.cm-btn { text-align: center; font-size: 26px; font-weight: 700; background: #C8E64A; border-radius: 18px; padding: 16px; }
+.cream .tile { background: #FFFFFF; border: 1px solid #E1E8DF; }
+.cream .tnum { color: #1F7A4D; }
+.cream .tile-on { background: #C8E64A; border: 1px solid #C8E64A; }
+.cream .tile-on .tnum { color: #12261C; }
+.cream .way { background: #FFFFFF; border: 1px solid #E1E8DF; }
+.cream .way-on { background: #C8E64A; border: 1px solid #C8E64A; }
+.cream .mtarget { background: #FFFFFF; border: 1px solid #E1E8DF; }
+.cream .crow { border-bottom: 1px solid #D6E0D2; }
+.krow { display: flex; flex-direction: row; gap: 80px; align-items: center; height: 792px; }
+.kcol { width: 760px; height: auto; }
+.mults { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.mu { display: flex; flex-direction: row; align-items: center; gap: 28px; background: #1A3326; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 14px 28px; }
+.mu-on { background: #C8E64A; color: #12261C; border: 1px solid #C8E64A; }
+.mu-n { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 72px; line-height: 1; font-weight: 800; color: #C8E64A; min-width: 140px; }
+.mu-on .mu-n { color: #12261C; }
+.mu-l { font-size: 28px; }
+.mx { font-size: 36px; font-weight: 800; color: #8FA898; padding-left: 70px; line-height: 1; }
+.npanel { position: absolute; left: 1140px; top: 0; width: 780px; height: 1080px; box-sizing: border-box; background: #C8E64A; color: #12261C; padding: 128px 96px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.npanel .closing { color: #12261C; font-size: 92px; }
+.npanel-s { font-size: 30px; }
+.ncol { width: 920px; }
+
+/* velvet, techy backdrops */
+@keyframes drift { from { transform: translate(0px, 0px) } to { transform: translate(-140px, 90px) } }
+.velvet { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(#1C4A33, #0E2117 58%, #07130D); }
+.sheen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(118deg, rgba(255,255,255,0) 30%, rgba(200,230,74,.07) 48%, rgba(255,255,255,0) 66%); }
+.velvet-l { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(#FFFFFF, #F3F6EE 62%, #E7EEE2); }
+.grid { position: absolute; left: 0; top: 0; }
+.orb { position: absolute; left: 1240px; top: -260px; width: 900px; height: 900px; background: #C8E64A; opacity: .12; filter: blur(20px); border-radius: 50%; animation: drift 14s ease-in-out infinite alternate; }
+
+</style>
+<style>
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:#10241A;box-shadow:0 0 120px rgba(0,0,0,.5)}
+.stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;overflow:hidden}
+.stage section.active,.stage section.leaving{display:flex}
+.stage section.active{animation:enter .9s cubic-bezier(.2,.8,.2,1) both;z-index:2}
+.stage section.leaving{animation:leave .7s cubic-bezier(.4,0,.2,1) both;z-index:1;pointer-events:none}
+.stage section.back.active{animation-name:enterback}
+@keyframes enter{from{opacity:0;transform:scale(.97) translateX(40px);filter:blur(10px)}}
+@keyframes enterback{from{opacity:0;transform:scale(.97) translateX(-40px);filter:blur(10px)}}
+@keyframes leave{to{opacity:0;transform:scale(1.04);filter:blur(12px)}}
+.stage aside{display:none}
+.kframe{position:absolute;left:1196px;top:100px;width:600px;height:852px;border:0;border-radius:48px;box-shadow:0 30px 120px rgba(200,230,74,.22);animation:fadein 1s ease both;animation-delay:.3s;background:#DCE7D8}
+.gbar{position:fixed;left:0;top:0;height:5px;background:#C8E64A;z-index:10;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ui{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;gap:8px;align-items:center;background:rgba(16,36,26,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px;font:600 15px "DM Sans",system-ui,sans-serif;color:#F6F1E8;transition:opacity .4s}
+.ui.hide{opacity:0}
+.ui button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#F6F1E8;font-size:20px;cursor:pointer}
+.ui button:hover{background:rgba(255,255,255,.1)}.ui button:focus-visible{outline:3px solid #C8E64A}
+.ui .cnt{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:20px;right:20px;bottom:84px;z-index:10;max-width:860px;max-height:32vh;overflow:auto;background:rgba(16,36,26,.94);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 20px;color:#E3EEE6;font:16px/1.55 "DM Sans",system-ui,sans-serif;display:none}
+.notes.on{display:block}.notes b{color:#C8E64A}
+.hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;color:#A9C2B3;font:14px "DM Sans",system-ui,sans-serif;background:rgba(16,36,26,.8);padding:8px 14px;border-radius:999px;transition:opacity .6s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gbar" id="gbar"></div>
+<div class="stage" id="stage">
+<section id="cover">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<x-shape kind="ellipse" class="glow"></x-shape>
+
+<div class="cover">
+<p class="eyebrow r" style="--i:0">Group project · Pitch deck · December 2026</p>
+<div class="mask"><h1>MoodFoods</h1></div>
+<p class="lead b" style="--i:3">Personalised nutrition at the point of order: an AI kiosk that adapts any restaurant’s menu to each customer’s goal.</p>
+<div class="pills"><p class="pill pill-on pp" style="--i:5">High protein</p><p class="pill pp" style="--i:6">Healthy</p><p class="pill pp" style="--i:7">Low carb</p><p class="pill pp" style="--i:8">Veggie</p></div>
+<p class="mute r" style="--i:9">[Team names] · [Course]</p>
+</div>
+<div class="cmock rr" style="--i:3">
+<div class="cm-top"><p class="cm-logo">MoodFoods</p><p class="cm-tag">Healthy</p></div>
+<p class="cm-h">Your menu</p>
+<div class="cm-dish"><img class="cm-img" src="d_greek.jpg" alt="Greek salad with grilled chicken" style=""><div class="cm-txt"><p class="cm-n">Greek salad &amp; grilled chicken</p><p class="cm-s">374 kcal · 42 g protein</p></div></div>
+<div class="cm-bar"><p class="cm-l">Protein</p><div class="cm-trk"><div class="cm-fill" style="width:84%;--i:6"></div></div></div>
+<div class="cm-bar"><p class="cm-l">Carbs</p><div class="cm-trk"><div class="cm-fill cm-fill2" style="width:22%;--i:7"></div></div></div>
+<div class="cm-bar"><p class="cm-l">Fat</p><div class="cm-trk"><div class="cm-fill cm-fill2" style="width:36%;--i:8"></div></div></div>
+<p class="cm-share pp" style="--i:9">45% of energy from protein</p>
+<p class="cm-btn">Add to order · €10.90</p>
+</div>
+<aside>MoodFoods is a startup that sells ordering kiosks (bornes) to restaurants. The AI inside knows the restaurant’s menu and every ingredient’s macros, so each customer can order the normal menu or have it adapted to their goal. Food photos in this deck are AI-generated.</aside>
+</section>
+
+<section id="hook" class="src">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<p class="chap"><b>01</b> · Why</p><p class="pg">02 / 14</p>
+<div class="hookrow">
+<div class="hookcol">
+<p class="eyebrow r" style="--i:0">The cost of a menu that doesn’t fit</p>
+<p class="giant n">61%</p>
+<p class="statement b" style="--i:3">of US diners affected by food allergies have stayed home because finding a safe restaurant felt like too much work.</p>
+<p class="mute r" style="--i:5">One person’s needs often decide where the whole table eats.</p>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300" style="width:600px;height:600px" aria-label="Drawing of a person walking away from a restaurant"><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#F7F8F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="108" width="180" height="152" rx="4" pathLength="1" class="df" fill="#1A3326" style="animation-delay:0.40s,1.30s"/><path d="M30 108 v-28 h200 v28 z" pathLength="1" class="df" fill="#F2A65A" style="animation-delay:0.52s,1.42s"/><path d="M30 108 q12.5 16 25 0 q12.5 16 25 0 q12.5 16 25 0 q12.5 16 25 0 q12.5 16 25 0 q12.5 16 25 0 q12.5 16 25 0 q12.5 16 25 0" pathLength="1" class="df" fill="#F2A65A" style="animation-delay:0.64s,1.54s"/><rect x="56" y="140" width="40" height="48" rx="4" pathLength="1" class="df" fill="#2A4A38" style="animation-delay:0.76s,1.66s"/><rect x="164" y="140" width="40" height="48" rx="4" pathLength="1" class="df" fill="#2A4A38" style="animation-delay:0.88s,1.78s"/><rect x="110" y="170" width="40" height="90" rx="4" pathLength="1" class="df" fill="#2A4A38" style="animation-delay:1.00s,1.90s"/><rect x="84" y="40" width="92" height="28" rx="6" pathLength="1" class="d" fill="none" style="animation-delay:1.12s"/><circle cx="262" cy="160" r="11" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:1.24s,2.14s"/><path d="M262 172 v42 M262 214 l-13 32 M262 214 l15 30 M262 186 l-15 18 M262 186 l17 13" pathLength="1" class="d" fill="none" style="animation-delay:1.36s"/><path d="M230 282 h56 M276 272 l10 10 l-10 10" pathLength="1" class="d" fill="none" style="animation-delay:1.48s"/></g></svg>
+</div>
+<p class="source">Source: Nutritics 2026 Allergy Dining Report, survey of 1,000 US adults (June 2026)</p>
+<aside>Open with this number and pause. The point: when a menu doesn’t show what people can eat, they don’t ask, they leave, and the restaurant never knows it lost the table.</aside>
+</section>
+
+<section id="problem" class="cream src">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>01</b> · Why</p><p class="pg">03 / 14</p>
+<div class="mask"><h2>One menu. Many needs.</h2></div>
+<div class="pcards">
+<div class="pcard rise2" style="--i:1"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 96 96" style="width:112px;height:112px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h72v50H46L28 82V66H12z" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:0.55s,1.45s"/><path d="M38 34c0-12 20-12 20 0 0 8-10 7-10 14M48 56v.5" pathLength="1" class="d" fill="none" style="animation-delay:0.67s"/></g></svg><h3>Customers have to guess</h3><p class="mute">Menus rarely show protein, carbs or which swaps are possible.</p></div>
+<div class="pcard rise2" style="--i:2"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 96 96" style="width:112px;height:112px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="50" r="36" pathLength="1" class="df" fill="#E3EEDD" style="animation-delay:0.70s,1.60s"/><path d="M48 28v22l15 10M38 6h20" pathLength="1" class="d" fill="none" style="animation-delay:0.82s"/></g></svg><h3>Asking is slow</h3><p class="mute">Special requests hold up the queue, and staff don’t always know.</p></div>
+<div class="pcard rise2" style="--i:3"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 96 96" style="width:112px;height:112px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="28" pathLength="1" class="df" fill="#FFFFFF" style="animation-delay:0.85s,1.75s"/><circle cx="48" cy="48" r="15" pathLength="1" class="d" fill="none" style="animation-delay:0.97s"/><path d="M8 14v18M14 14v70M20 14v18M8 32h12M86 84V12c-9 6-10 26-6 38h6" pathLength="1" class="d" fill="none" style="animation-delay:1.09s"/></g></svg><h3>Restaurants lose the sale</h3><p class="mute">The right ingredients are often in the kitchen, but the menu hides them.</p></div>
+</div>
+<div class="fr">
+<div class="frstat r" style="--i:4"><p class="mid n">90%</p><p>of French people say health and well-being drive their food choices</p></div>
+<div class="frstat r" style="--i:5"><p class="mid n">81%</p><p>say a high protein intake is essential to staying healthy</p></div>
+</div>
+<p class="source">Sources: DNG, via CB News (2026); OpinionWay survey for Charal, a meat brand, via CB News</p>
+<aside>The three problems are our assumptions, to confirm with a customer survey and restaurant interviews. The 81% survey was paid for by Charal, a meat brand, so say so if asked.</aside>
+</section>
+
+<section id="facts" class="cream src">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>01</b> · Why</p><p class="pg">04 / 14</p>
+<div class="mask"><h2>The demand is already here</h2></div>
+<div class="tiles">
+<div class="tile pp" style="--i:1"><p class="tnum n">95%</p><p class="ttxt">of consumers limit or avoid at least one ingredient</p></div>
+<div class="tile pp" style="--i:2"><p class="tnum">7 in 10</p><p class="ttxt">change their restaurant order in some way</p></div>
+<div class="tile tile-on pp" style="--i:3"><p class="tnum n">52%</p><p class="ttxt">call more protein a priority, up from 38% in 2023</p></div>
+<div class="tile pp" style="--i:4"><p class="tnum">1 in 2</p><p class="ttxt">would switch brands for higher-protein meals</p></div>
+<div class="tile pp" style="--i:5"><p class="tnum">+111%</p><p class="ttxt">more protein on US menus in four years</p></div>
+<div class="tile pp" style="--i:6"><p class="tnum n">20%</p><p class="ttxt">of Gen Z order dishes exactly as listed</p></div>
+</div>
+<p class="source">US consumers. Sources: Datassential, via Datassential Foodsurveys, US Foods, Nation’s Restaurant News and Restaurant Business (2025–2026)</p>
+<aside>All six figures are from Datassential’s US research. The message: people already customise, and protein is the biggest reason. A kiosk that does it for them fits a habit that exists.</aside>
+</section>
+
+<section id="solution" class="cream">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>02</b> · Product</p><p class="pg">05 / 14</p>
+<div class="mask"><h2>One kiosk. Two ways to order.</h2></div>
+<div class="ways">
+<div class="way l" style="--i:1"><div class="wimg"><img class="kb" src="d_gyros.jpg" alt="Grilled chicken gyros wrap with tzatziki and tomato" style=""></div><div class="wtxt"><h3>Classic menu</h3><p class="mute">Order dishes exactly as the kitchen makes them.</p><p class="tick">Same dishes, same prices</p><p class="tick">As quick as any kiosk</p></div></div>
+<div class="way way-on rr" style="--i:2"><div class="wimg"><img class="kb" src="d_greek.jpg" alt="Greek salad with sliced grilled chicken and feta" style=""></div><div class="wtxt"><h3>Adapted menu</h3><p class="dim">Pick a goal, and the AI adapts every dish to it.</p><p class="tick">Only ingredients the kitchen already has</p><p class="tick">Every change, its macros and its price</p></div></div>
+</div>
+<p class="promise r" style="--i:4">The customer chooses the goal. <span class="acc">The restaurant stays in control of its food.</span></p>
+<aside>The key point is choice. Nobody is forced to use the AI. Someone who wants the classic box gets it; someone tracking protein gets a version that fits.</aside>
+</section>
+
+<section id="demo">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<p class="chap"><b>02</b> · Product</p><p class="pg">06 / 14</p>
+
+<iframe class="kframe" src="kiosk.html" title="Clickable MoodFoods kiosk prototype"></iframe>
+<div class="democol">
+<p class="eyebrow r" style="--i:0">Live demo · tap the kiosk</p>
+<div class="mask"><h2>Order in four taps</h2></div>
+<div class="dsteps">
+<div class="dstep l" style="--i:2"><p class="dnum">1</p><p>Choose the classic menu, or adapt it</p></div>
+<div class="dstep l" style="--i:3"><p class="dnum">2</p><p>Pick a goal: high protein, healthy, low carb or veggie</p></div>
+<div class="dstep l" style="--i:4"><p class="dnum">3</p><p>See every change, its macros and its price</p></div>
+<div class="dstep l" style="--i:5"><p class="dnum">4</p><p>Tap to pay. The kitchen gets a clear ticket.</p></div>
+</div>
+<p class="cta pp" style="--i:7"><a href="kiosk.html" target="_blank">Open the kiosk full screen →</a></p>
+<p class="mute r" style="--i:8">The full prototype: six cuisines, extras and live macros.</p>
+</div>
+<aside>The kiosk on the right plays an order by itself: high-protein spaghetti with hot tenders, payment, then the kitchen ticket. Click the button to open the full clickable prototype and let the audience pick a goal.</aside>
+</section>
+
+<section id="how" class="cream">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>02</b> · Product</p><p class="pg">07 / 14</p>
+<div class="mask"><h2>How it works</h2></div>
+<div class="phases r" style="--i:1"><p class="phase">Set up once with the restaurant</p><p class="phase phase-live">At every order</p></div>
+<div class="track"><div class="fill"></div></div>
+<div class="hsteps">
+<div class="hcard pp" style="--i:1"><div class="hart"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="176" viewBox="0 0 200 160" style="width:220px;height:176px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="22" width="108" height="126" rx="12" pathLength="1" class="df" fill="#FFFFFF" style="animation-delay:0.70s,1.60s"/><rect x="76" y="10" width="48" height="26" rx="8" pathLength="1" class="df" fill="#F2A65A" style="animation-delay:0.82s,1.72s"/><circle cx="68" cy="64" r="6" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:0.94s,1.84s"/><path d="M88 64h46" pathLength="1" class="d" fill="none" style="animation-delay:1.06s"/><circle cx="68" cy="92" r="6" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:1.18s,2.08s"/><path d="M88 92h46" pathLength="1" class="d" fill="none" style="animation-delay:1.30s"/><circle cx="68" cy="120" r="6" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:1.42s,2.32s"/><path d="M88 120h30" pathLength="1" class="d" fill="none" style="animation-delay:1.54s"/></g></svg></div><h3>1. Share</h3><p class="mute">The restaurant sends its menu, recipes, ingredients and prices.</p></div>
+<div class="hcard pp" style="--i:2"><div class="hart"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="176" viewBox="0 0 200 160" style="width:220px;height:176px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M76 20v16M100 20v16M124 20v16M76 124v16M100 124v16M124 124v16M40 56h16M40 80h16M40 104h16M144 56h16M144 80h16M144 104h16" pathLength="1" class="d" fill="none" style="animation-delay:0.90s"/><rect x="56" y="36" width="88" height="88" rx="14" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:1.02s,1.92s"/><path d="M100 54c3 17 9 23 26 26-17 3-23 9-26 26-3-17-9-23-26-26 17-3 23-9 26-26z" pathLength="1" class="df" fill="#FFFFFF" style="animation-delay:1.14s,2.04s"/></g></svg></div><h3>2. Adapt</h3><p class="mute">The AI works out every ingredient’s macros and suggests swaps per goal.</p></div>
+<div class="hcard pp" style="--i:3"><div class="hart"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="176" viewBox="0 0 200 160" style="width:220px;height:176px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 92c-30 2-40-44-6-50 8-34 84-34 92 0 34 6 24 52-6 50z" pathLength="1" class="df" fill="#FFFFFF" style="animation-delay:1.10s,2.00s"/><rect x="60" y="92" width="80" height="44" pathLength="1" class="df" fill="#FFFFFF" style="animation-delay:1.22s,2.12s"/><path d="M60 116h80M84 92V74M116 92V74" pathLength="1" class="d" fill="none" style="animation-delay:1.34s"/><circle cx="148" cy="122" r="24" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:1.46s,2.36s"/><path d="M137 122l8 8 14-16" pathLength="1" class="d" fill="none" style="animation-delay:1.58s"/></g></svg></div><h3>3. Approve</h3><p class="mute">The restaurant accepts or refuses each swap and sets its price.</p></div>
+<div class="hcard hcard-on pp" style="--i:4"><div class="hart"><svg xmlns="http://www.w3.org/2000/svg" width="220" height="176" viewBox="0 0 200 160" style="width:220px;height:176px" aria-label=""><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><g stroke="#12261C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="58" y="8" width="84" height="104" rx="12" pathLength="1" class="df" fill="#FFFFFF" style="animation-delay:1.30s,2.20s"/><rect x="70" y="22" width="60" height="26" rx="5" pathLength="1" class="df" fill="#F2A65A" style="animation-delay:1.42s,2.32s"/><rect x="70" y="56" width="26" height="18" rx="4" pathLength="1" class="df" fill="#C8E64A" style="animation-delay:1.54s,2.44s"/><rect x="104" y="56" width="26" height="18" rx="4" pathLength="1" class="df" fill="#D6E5CF" style="animation-delay:1.66s,2.56s"/><path d="M78 92h44" pathLength="1" class="d" fill="none" style="animation-delay:1.78s"/><rect x="90" y="112" width="20" height="30" pathLength="1" class="df" fill="#D6E5CF" style="animation-delay:1.90s,2.80s"/><path d="M66 146h68" pathLength="1" class="d" fill="none" style="animation-delay:2.02s"/></g></svg></div><h3>4. Order</h3><p class="mute">The customer picks and pays. The kitchen gets a clear ticket.</p></div>
+</div>
+<aside>Step 3 matters most to restaurant owners. The AI never invents a dish on the spot: it only offers swaps the restaurant has approved.</aside>
+</section>
+
+<section id="kfc" class="src">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<p class="chap"><b>03</b> · Test case</p><p class="pg">08 / 14</p>
+<div class="krow">
+<div class="kcol">
+<p class="eyebrow r" style="--i:0">Test case · the hardest one first</p>
+<div class="mask"><h2>A fried-chicken chain like KFC</h2></div>
+<p class="b" style="--i:3">If a fried-chicken kitchen can serve healthy, low-carb and veggie customers, any restaurant can.</p>
+<div class="kstats">
+<div class="kstat pp" style="--i:5"><p class="mid">400+</p><p class="mute">KFC restaurants in France, passed in December 2025</p></div>
+<div class="kstat pp" style="--i:6"><p class="mid">€18.50</p><p class="mute">average ticket, about two people per order</p></div>
+</div>
+</div>
+<div class="mults">
+<div class="mu pp" style="--i:2"><p class="mu-n">47</p><p class="mu-l">ingredients the kitchen already stocks</p></div>
+<p class="mx r" style="--i:3">×</p>
+<div class="mu pp" style="--i:4"><p class="mu-n">16</p><p class="mu-l">dishes across six cuisines</p></div>
+<p class="mx r" style="--i:5">×</p>
+<div class="mu pp" style="--i:6"><p class="mu-n">5</p><p class="mu-l">versions: classic and four goals</p></div>
+<p class="mx r" style="--i:7">=</p>
+<div class="mu mu-on pp" style="--i:8"><p class="mu-n">80</p><p class="mu-l">menu options, from one kitchen</p></div>
+</div>
+</div>
+<p class="source">Sources: Toute la Franchise (Dec 2025); Republik Retail. MoodFoods is a student concept, not linked to KFC. Menu figures from our prototype.</p>
+<aside>We picked fried chicken because it is the hardest case for a health-minded customer. With 47 ingredients the kitchen already has, the kiosk builds 16 dishes in five versions each: 80 options without buying anything new.</aside>
+</section>
+
+<section id="cuisines">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<p class="chap"><b>03</b> · Test case</p><p class="pg">09 / 14</p>
+<div class="mask"><h2>One kitchen. <span class="acc">Six cuisines.</span></h2></div>
+<p class="mute r" style="--i:2">Every dish uses the restaurant’s own chicken, plus a few pantry staples.</p>
+<div class="ctiles">
+<div class="ctile pp" style="--i:3"><img class="kb" src="d_greek.jpg" alt="Greek salad with sliced grilled chicken and feta" style=""><div class="cscrim"></div><p class="ccu">Mediterranean</p><p class="cname">Greek salad &amp; grilled chicken</p></div>
+<div class="ctile pp" style="--i:4"><img class="kb" src="d_teriyaki.jpg" alt="Teriyaki chicken over rice with vegetables and corn" style=""><div class="cscrim"></div><p class="ccu">Asian</p><p class="cname">Teriyaki chicken bowl</p></div>
+<div class="ctile pp" style="--i:5"><img class="kb" src="d_spag_healthy.jpg" alt="Spaghetti in tomato sauce with sliced grilled chicken and basil" style=""><div class="cscrim"></div><p class="ccu">Italian</p><p class="cname">Spaghetti &amp; grilled chicken</p></div>
+<div class="ctile pp" style="--i:6"><img class="kb" src="d_burrito.jpg" alt="Burrito cut in half showing chicken, rice and beans" style=""><div class="cscrim"></div><p class="ccu">Mexican</p><p class="cname">Chicken burrito</p></div>
+<div class="ctile pp" style="--i:7"><img class="kb" src="d_gyros.jpg" alt="Gyros wrap with grilled chicken and tzatziki" style=""><div class="cscrim"></div><p class="ccu">Mediterranean</p><p class="cname">Grilled chicken gyros wrap</p></div>
+<div class="ctile pp" style="--i:8"><img class="kb" src="d_korean.jpg" alt="Glazed chicken over rice with vegetables" style=""><div class="cscrim"></div><p class="ccu">Asian</p><p class="cname">Korean glazed chicken bowl</p></div>
+</div>
+<aside>The kiosk turns a chicken menu into dishes from six cuisines, including fusion ones like spaghetti bolognese with hot tenders. The prototype has 16 dishes; the healthiest are shown first when a goal is picked.</aside>
+</section>
+
+<section id="goals" class="cream src">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>03</b> · Test case</p><p class="pg">10 / 14</p>
+<div class="mask"><h2>One dish. Five goals.</h2></div>
+<p class="mute r" style="--i:2">Spaghetti bolognese &amp; hot tenders, adapted by the kiosk</p>
+<div class="gcards"><div class="gcard pp" style="--i:3"><div class="gimg"><img class="kb" src="d_spag.jpg" alt="Spaghetti bolognese with sliced crispy tenders" style=""></div><div class="gtxt"><div class="grow"><h3>Classic</h3><p class="gprice">€11.90</p></div><p class="gk"><span class="n">896</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:61%;--i:3"></div></div><p class="mv">61 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:91%;--i:3"></div></div><p class="mv">91 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:80%;--i:3"></div></div><p class="mv">32 g</p></div></div></div><div class="gcard gcard-on pp" style="--i:4"><div class="gimg"><img class="kb" src="d_spag_protein.jpg" alt="Spaghetti with extra tenders and grilled chicken" style=""></div><div class="gtxt"><div class="grow"><h3>High protein</h3><p class="gprice">€14.40</p></div><p class="gk"><span class="n">1068</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:95%;--i:4"></div></div><p class="mv">95 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:91%;--i:4"></div></div><p class="mv">91 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:90%;--i:4"></div></div><p class="mv">36 g</p></div></div></div><div class="gcard pp" style="--i:5"><div class="gimg"><img class="kb" src="d_spag_healthy.jpg" alt="Lighter spaghetti with grilled chicken breast" style=""></div><div class="gtxt"><div class="grow"><h3>Healthy</h3><p class="gprice">€12.40</p></div><p class="gk"><span class="n">750</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:65%;--i:5"></div></div><p class="mv">65 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:73%;--i:5"></div></div><p class="mv">73 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:55%;--i:5"></div></div><p class="mv">22 g</p></div></div></div><div class="gcard pp" style="--i:6"><div class="gimg"><img class="kb" src="d_spag_lowcarb.jpg" alt="Courgette noodles with bolognese and grilled chicken" style=""></div><div class="gtxt"><div class="grow"><h3>Low carb</h3><p class="gprice">€11.90</p></div><p class="gk"><span class="n">468</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:55%;--i:6"></div></div><p class="mv">55 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:17%;--i:6"></div></div><p class="mv">17 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:50%;--i:6"></div></div><p class="mv">20 g</p></div></div></div><div class="gcard pp" style="--i:7"><div class="gimg"><img class="kb" src="d_spag_veggie.jpg" alt="Spaghetti with tomato sauce and plant-based tenders" style=""></div><div class="gtxt"><div class="grow"><h3>Veggie</h3><p class="gprice">€11.90</p></div><p class="gk"><span class="n">688</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:34%;--i:7"></div></div><p class="mv">34 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:93%;--i:7"></div></div><p class="mv">93 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:50%;--i:7"></div></div><p class="mv">20 g</p></div></div></div></div>
+<p class="source">Illustrative estimates, added up from each ingredient’s macros. Photos: AI-generated.</p>
+<aside>Same dish, five versions. Low carb swaps spaghetti for courgette noodles: carbs drop from 91 g to 17 g. Veggie swaps the bolognese and tenders for tomato sauce and plant-based tenders.</aside>
+</section>
+
+<section id="macros" class="src">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<p class="chap"><b>03</b> · Test case</p><p class="pg">11 / 14</p>
+<div class="mask"><h2>Every ingredient has its macros.</h2></div>
+<p class="mute r" style="--i:2">So does every extra: the totals update as the customer adds or removes things.</p>
+<div class="mrowwrap">
+<div class="table">
+<div class="trow thead r" style="--i:2"><p class="tn">High-protein spaghetti &amp; tenders</p><p class="tv">Protein</p><p class="tv">Carbs</p><p class="tv">Fat</p><p class="tv">kcal</p></div>
+<div class="trow l" style="--i:3"><p class="tn">Spaghetti </p><p class="tv">12 g</p><p class="tv">62 g</p><p class="tv">2 g</p><p class="tv">314</p></div><div class="trow l" style="--i:4"><p class="tn">Bolognese sauce </p><p class="tv">14 g</p><p class="tv">10 g</p><p class="tv">12 g</p><p class="tv">204</p></div><div class="trow l" style="--i:5"><p class="tn">Crispy tenders (3) </p><p class="tv">30 g</p><p class="tv">18 g</p><p class="tv">14 g</p><p class="tv">318</p></div><div class="trow l" style="--i:6"><p class="tn">Hot sauce </p><p class="tv">0 g</p><p class="tv">1 g</p><p class="tv">0 g</p><p class="tv">4</p></div><div class="trow l" style="--i:7"><p class="tn">Parmesan </p><p class="tv">5 g</p><p class="tv">0 g</p><p class="tv">4 g</p><p class="tv">56</p></div><div class="trow trow-new l" style="--i:8"><p class="tn">Grilled chicken <span class="badge">high-protein swap</span></p><p class="tv">34 g</p><p class="tv">0 g</p><p class="tv">4 g</p><p class="tv">172</p></div><div class="trow trow-new l" style="--i:9"><p class="tn">Light yoghurt sauce <span class="badge badge-x">extra</span></p><p class="tv">2 g</p><p class="tv">3 g</p><p class="tv">2 g</p><p class="tv">38</p></div>
+<div class="trow ttot r" style="--i:10"><p class="tn">Total</p><p class="tv n">97</p><p class="tv n">94</p><p class="tv n">38</p><p class="tv n">1106</p></div>
+</div>
+<div class="share rr" style="--i:4">
+<p class="eyebrow">Protein share of energy</p>
+<p class="mid">27% → <span class="acc">35%</span></p>
+<div class="strk"><div class="sfill1"></div><div class="sfill2"></div><div class="smark"></div></div>
+<p class="mute small">The EU allows “high protein” from 20%. The marker shows that line.</p>
+<p class="eyebrow" style="margin-top:28px">Suggested for high protein</p>
+<p class="sug">Grilled chicken <span class="acc">+34 g</span></p><p class="sug">Boiled eggs <span class="acc">+12 g</span></p><p class="sug">Edamame <span class="acc">+11 g</span></p>
+</div>
+</div>
+<p class="source">Illustrative estimates. EU “high protein” claim: at least 20% of energy from protein (Regulation 1924/2006).</p>
+<aside>Each ingredient carries its own protein, carbs, fat and calories, so every swap, removal or extra updates the totals instantly. Extras follow the goal: pick high protein and the kiosk suggests more chicken first.</aside>
+</section>
+
+<section id="market" class="cream src">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>04</b> · Business</p><p class="pg">12 / 14</p>
+<div class="mask"><h2>The market: who else is out there</h2></div>
+<div class="mtop">
+<div class="mstat pp" style="--i:2"><p class="mid">60–70%</p><p>of French fast-food outlets already have ordering kiosks (estimate)</p></div>
+<div class="mtarget r" style="--i:3"><p class="eyebrow">First target</p><p>Fast-casual chains and independents with a narrow menu, starting with fried chicken.</p></div>
+</div>
+<div class="crows">
+<div class="crow chead r" style="--i:4"><p class="cn mute">Alternative</p><p class="cw mute">What it offers</p><p class="cd mute">How MoodFoods differs</p></div>
+<div class="crow l" style="--i:5"><div class="cn"><p class="b2">Kiosk providers</p><p class="mute small">Tabesto, Innovorder, SumUp</p></div><p class="cw">Self-service ordering and payment</p><p class="cd">Built around the customer’s goal [check their latest features]</p></div>
+<div class="crow l" style="--i:6"><div class="cn"><p class="b2">Diet and menu tools</p><p class="mute small">Foodini, Menu Order AI</p></div><p class="cw">Menus filtered by diet, allergy or goal</p><p class="cd">Changes the dish itself, on a kiosk in the restaurant [check]</p></div>
+<div class="crow l" style="--i:7"><div class="cn"><p class="b2">Build-your-own food</p><p class="mute small">Poke and salad bars</p></div><p class="cw">Customers choose every ingredient</p><p class="cd">Suggests the right combination, for any menu</p></div>
+</div>
+<p class="source">Sources: Hellopro (estimate, no study cited); La Fabrique du Net (2026); Foodini; Nutrition Insight</p>
+<aside>Expect “why wouldn’t Tabesto or Innovorder just add this?” Our answer: we own the approved recipe and nutrition data for each restaurant. Check what each competitor offers today before the final version.</aside>
+</section>
+
+<section id="model" class="cream src">
+<div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
+<p class="chap"><b>04</b> · Business</p><p class="pg">13 / 14</p>
+<div class="mask"><h2>Business model: kiosk plus subscription</h2></div>
+<div class="mcols">
+<div class="prices">
+<div class="price l" style="--i:2"><h3>Kiosk: [€__] once</h3><p class="mute">Hardware, installation, menu set-up</p></div>
+<div class="price price-on l" style="--i:3"><h3>AI plan: [€__] a month</h3><p class="mute">Adapted menus, updates and support</p></div>
+<div class="price l" style="--i:4"><h3>Later: insights</h3><p class="mute">Anonymous trends, like which goals sell best at lunch</p></div>
+</div>
+<div class="bench">
+<p class="eyebrow r" style="--i:3">What competitors charge</p>
+<div class="brow bhead r" style="--i:4"><p class="mute">Provider</p><p class="mute">Upfront</p><p class="mute">Monthly</p></div>
+<div class="brow r" style="--i:5"><p class="b2">SumUp Kiosk</p><p>€499 hardware</p><p>€59</p></div>
+<div class="brow r" style="--i:6"><p class="b2">Innovorder</p><p>Hardware not included</p><p>From €79</p></div>
+<div class="brow r" style="--i:7"><p class="b2">Tabesto</p><p>€780 set-up</p><p>€179 + 0.70%</p></div>
+<p class="why r" style="--i:8"><b>Why a restaurant would pay:</b> bigger orders, shorter queues and fewer special requests at the counter. A pilot has to prove it.</p>
+</div>
+</div>
+<p class="source">Source: La Fabrique du Net, public prices checked in autumn 2026. Tabesto: first kiosk, plus 0.70% commission.</p>
+<aside>Our prices are still to be decided; the competitor prices give us a range. We charge for the AI every month because menus, ingredients and prices keep changing.</aside>
+</section>
+
+<section id="next">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<div class="npanel"><p class="closing b" style="--i:6">Would you order the adapted spaghetti?</p><p class="npanel-s r" style="--i:8">Try it on the kiosk, then tell us which goal you picked.</p></div>
+<p class="chap"><b>05</b> · Next</p><p class="pg">14 / 14</p>
+<div class="ncol">
+<div class="mask"><h2>Risks and next steps</h2></div>
+<div class="ncols">
+<div class="nc"><p class="eyebrow r" style="--i:2">What could go wrong</p>
+<div class="nitem l" style="--i:3"><p class="b2">Allergen mistake</p><p class="mute">The restaurant confirms all allergen data. The AI never guesses.</p></div>
+<div class="nitem l" style="--i:4"><p class="b2">Slower kitchen</p><p class="mute">Only a short list of approved swaps and extras.</p></div>
+<div class="nitem l" style="--i:5"><p class="b2">Misleading claims</p><p class="mute">“High protein” only at 20% of energy or more.</p></div>
+</div>
+<div class="nc"><p class="eyebrow r" style="--i:2">What we do next</p>
+<div class="nitem l" style="--i:3"><p class="b2">1. Ask customers</p><p class="mute">Survey [50] people on what they’d adapt.</p></div>
+<div class="nitem l" style="--i:4"><p class="b2">2. Ask restaurants</p><p class="mute">Interview [5] owners about price and kitchen limits.</p></div>
+<div class="nitem l" style="--i:5"><p class="b2">3. Pilot</p><p class="mute">Test the clickable kiosk in one restaurant.</p></div>
+</div>
+</div>
+</div>
+<aside>Close by asking the room: would you use the adapted menu, and for which goal? The numbers in brackets are suggestions for the group to decide.</aside>
+</section>
+
+</div>
+<div class="notes" id="notes" role="region" aria-label="Speaker notes"></div>
+<p class="hint" id="hint">Use ← → or swipe · N for notes · F for full screen</p>
+<div class="ui" id="ui">
+<button id="prev" aria-label="Previous slide">‹</button><span class="cnt" id="cnt">1 / 14</span><button id="next" aria-label="Next slide">›</button>
+<button id="nb" aria-label="Show speaker notes" title="Notes (N)">✎</button><button id="fs" aria-label="Full screen" title="Full screen (F)">⤢</button>
+</div>
+<script>
+{
+const stage=document.getElementById('stage'),S=[...stage.querySelectorAll(':scope > section')],N=S.length;
+const gbar=document.getElementById('gbar'),cnt=document.getElementById('cnt'),notes=document.getElementById('notes'),ui=document.getElementById('ui'),hint=document.getElementById('hint');
+let cur=-1,timers=[];
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
+addEventListener('resize',fit);fit();
+document.querySelectorAll('.n').forEach(e=>e.dataset.t=e.textContent);
+const countUp=sec=>{timers.forEach(clearTimeout);timers=[];
+ sec.querySelectorAll('.n').forEach(e=>{const m=e.dataset.t.match(/^([^0-9]*)([0-9][0-9,.]*)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,''));const i=parseFloat(getComputedStyle(e).getPropertyValue('--i'))||0;
+  const delay=e.classList.contains('giant')?350:i*140+400;e.textContent=m[1]+'0'+m[3];
+  timers.push(setTimeout(()=>{const t0=performance.now(),d=1500;const step=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));e.textContent=m[1]+v+m[3];if(p<1&&S[cur]===sec)requestAnimationFrame(step);else e.textContent=e.dataset.t};requestAnimationFrame(step)},delay))})};
+const go=(n,fromHash)=>{n=Math.max(0,Math.min(N-1,n));if(n===cur)return;const back=n<cur,old=S[cur];
+ if(old){old.classList.remove('active','back');old.classList.add('leaving');setTimeout(()=>old.classList.remove('leaving'),700)}
+ const nw=S[n];nw.classList.toggle('back',back);nw.classList.add('active');cur=n;
+ gbar.style.width=((n+1)/N*100)+'%';cnt.textContent=(n+1)+' / '+N;
+ const a=nw.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(n+1)+'</b><br>'+(a?a.textContent:'');
+ if(!fromHash)history.replaceState(null,'','#slide-'+(n+1));
+ countUp(nw)};
+const fromHash=()=>{const m=location.hash.match(/^#slide-(\d+)$/);go(m?+m[1]-1:0,true)};
+addEventListener('hashchange',fromHash);fromHash();
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+const full=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('fs').onclick=full;
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');else if(e.key==='f'||e.key==='F')full()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?next():prev();tx=null});
+let idle;const wake=()=>{ui.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>ui.classList.add('hide'),2600)};
+addEventListener('mousemove',wake);wake();setTimeout(()=>hint.style.opacity=0,5000);
+}
+</script>
+</body>
+</html>
