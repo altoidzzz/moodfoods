@@ -270,6 +270,17 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 .velvet-l { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(#FFFFFF, #F3F6EE 62%, #E7EEE2); }
 .grid { position: absolute; left: 0; top: 0; }
 .orb { position: absolute; left: 1240px; top: -260px; width: 900px; height: 900px; background: #C8E64A; opacity: .12; filter: blur(20px); border-radius: 50%; animation: drift 14s ease-in-out infinite alternate; }
+/* thank-you slide */
+#thanks { align-items: center; justify-content: center; }
+.thx { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.thx h1 { font-size: 220px; line-height: 1; font-weight: 800; letter-spacing: -8px; }
+.thx-sub { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 84px; line-height: 1; color: #C8E64A; margin-top: -6px; }
+.thx-ul { margin-top: -18px; }
+.thx-pills { margin-top: 28px; }
+.thx-q { font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 44px; font-weight: 700; margin-top: 28px; }
+.thx-rings { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.ring { position: absolute; left: 560px; top: 140px; width: 800px; height: 800px; border-radius: 50%; border: 2px solid rgba(200,230,74,.5); opacity: 0; animation: ripple 4.2s cubic-bezier(.2,.6,.3,1) infinite; animation-delay: var(--d,0s); }
+@keyframes ripple { 0% { opacity: 0; transform: scale(.35) } 18% { opacity: .55 } 100% { opacity: 0; transform: scale(1.5) } }
 
 </style>
 <style>
@@ -325,7 +336,7 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 
 <section id="hook" class="src">
 <div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
-<p class="chap"><b>01</b> · Why</p><p class="pg">02 / 7</p>
+<p class="chap"><b>01</b> · Why</p><p class="pg">02 / 8</p>
 <div class="hookrow">
 <div class="hookcol">
 <p class="eyebrow r" style="--i:0">The cost of a menu that doesn’t fit</p>
@@ -341,7 +352,7 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 
 <section id="solution" class="cream">
 <div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
-<p class="chap"><b>02</b> · Product</p><p class="pg">03 / 7</p>
+<p class="chap"><b>02</b> · Product</p><p class="pg">03 / 8</p>
 <div class="mask"><h2>One kiosk. Two ways to order.</h2></div>
 <div class="ways">
 <div class="way l" style="--i:1"><div class="wimg"><img class="kb" src="d_gyros.jpg" alt="Grilled chicken gyros wrap with tzatziki and tomato" style=""></div><div class="wtxt"><h3>Classic menu</h3><p class="mute">Order dishes exactly as the kitchen makes them.</p><p class="tick">Same dishes, same prices</p><p class="tick">As quick as any kiosk</p></div></div>
@@ -353,7 +364,7 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 
 <section id="demo">
 <div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
-<p class="chap"><b>02</b> · Product</p><p class="pg">04 / 7</p>
+<p class="chap"><b>02</b> · Product</p><p class="pg">04 / 8</p>
 
 <iframe class="kframe" src="kiosk.html" title="Clickable MoodFoods kiosk prototype"></iframe>
 <div class="democol">
@@ -373,7 +384,7 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 
 <section id="goals" class="cream src">
 <div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
-<p class="chap"><b>03</b> · Example</p><p class="pg">05 / 7</p>
+<p class="chap"><b>03</b> · Example</p><p class="pg">05 / 8</p>
 <div class="mask"><h2>One dish. Five goals.</h2></div>
 <p class="mute r" style="--i:2">Test case: a fried-chicken chain like KFC. Its spaghetti &amp; tenders, adapted by the kiosk.</p>
 <div class="gcards"><div class="gcard pp" style="--i:3"><div class="gimg"><img class="kb" src="d_spag.jpg" alt="Spaghetti bolognese with sliced crispy tenders" style=""></div><div class="gtxt"><div class="grow"><h3>Classic</h3><p class="gprice">€11.90</p></div><p class="gk"><span class="n">896</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:61%;--i:3"></div></div><p class="mv">61 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:91%;--i:3"></div></div><p class="mv">91 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:80%;--i:3"></div></div><p class="mv">32 g</p></div></div></div><div class="gcard gcard-on pp" style="--i:4"><div class="gimg"><img class="kb" src="d_spag_protein.jpg" alt="Spaghetti with extra tenders and grilled chicken" style=""></div><div class="gtxt"><div class="grow"><h3>High protein</h3><p class="gprice">€14.40</p></div><p class="gk"><span class="n">1068</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:95%;--i:4"></div></div><p class="mv">95 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:91%;--i:4"></div></div><p class="mv">91 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:90%;--i:4"></div></div><p class="mv">36 g</p></div></div></div><div class="gcard pp" style="--i:5"><div class="gimg"><img class="kb" src="d_spag_healthy.jpg" alt="Lighter spaghetti with grilled chicken breast" style=""></div><div class="gtxt"><div class="grow"><h3>Healthy</h3><p class="gprice">€12.40</p></div><p class="gk"><span class="n">750</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:65%;--i:5"></div></div><p class="mv">65 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:73%;--i:5"></div></div><p class="mv">73 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:55%;--i:5"></div></div><p class="mv">22 g</p></div></div></div><div class="gcard pp" style="--i:6"><div class="gimg"><img class="kb" src="d_spag_lowcarb.jpg" alt="Courgette noodles with bolognese and grilled chicken" style=""></div><div class="gtxt"><div class="grow"><h3>Low carb</h3><p class="gprice">€11.90</p></div><p class="gk"><span class="n">468</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:55%;--i:6"></div></div><p class="mv">55 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:17%;--i:6"></div></div><p class="mv">17 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:50%;--i:6"></div></div><p class="mv">20 g</p></div></div></div><div class="gcard pp" style="--i:7"><div class="gimg"><img class="kb" src="d_spag_veggie.jpg" alt="Spaghetti with tomato sauce and plant-based tenders" style=""></div><div class="gtxt"><div class="grow"><h3>Veggie</h3><p class="gprice">€11.90</p></div><p class="gk"><span class="n">688</span> kcal</p><div class="mrow"><p class="ml">Protein</p><div class="mtrk"><div class="mfill" style="width:34%;--i:7"></div></div><p class="mv">34 g</p></div><div class="mrow"><p class="ml">Carbs</p><div class="mtrk"><div class="mfill" style="width:93%;--i:7"></div></div><p class="mv">93 g</p></div><div class="mrow"><p class="ml">Fat</p><div class="mtrk"><div class="mfill" style="width:50%;--i:7"></div></div><p class="mv">20 g</p></div></div></div></div>
@@ -383,7 +394,7 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 
 <section id="model" class="cream src">
 <div class="velvet-l"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gpl" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#12261C" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#1F7A4D" fill-opacity="0.3"/></pattern><radialGradient id="gfl" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gml"><rect width="1920" height="1080" fill="url(#gfl)"/></mask></defs><rect width="1920" height="1080" fill="url(#gpl)" mask="url(#gml)"/></svg>
-<p class="chap"><b>04</b> · Business</p><p class="pg">06 / 7</p>
+<p class="chap"><b>04</b> · Business</p><p class="pg">06 / 8</p>
 <div class="mask"><h2>Business model: kiosk plus subscription</h2></div>
 <div class="mcols">
 <div class="prices">
@@ -407,7 +418,7 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 <section id="next">
 <div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
 <div class="npanel"><p class="closing b" style="--i:6">Would you order the adapted spaghetti?</p><p class="npanel-s r" style="--i:8">Try it on the kiosk, then tell us which goal you picked.</p></div>
-<p class="chap"><b>05</b> · Next</p><p class="pg">07 / 7</p>
+<p class="chap"><b>05</b> · Next</p><p class="pg">07 / 8</p>
 <div class="ncol">
 <div class="mask"><h2>Risks and next steps</h2></div>
 <div class="ncols">
@@ -423,14 +434,30 @@ p { font-size: 28px; line-height: 1.4; margin: 0; }
 </div>
 </div>
 </div>
-<aside>(3:10–3:30) Next: survey 50 customers, interview 5 owners, then pilot the kiosk in one restaurant. The risks we watch are allergens, kitchen speed and health claims, which is why the restaurant approves every swap. So, would you order the adapted spaghetti? Thank you.</aside>
+<aside>(3:10–3:30) Next: survey 50 customers, interview 5 owners, then pilot the kiosk in one restaurant. The risks we watch are allergens, kitchen speed and health claims, which is why the restaurant approves every swap. So, would you order the adapted spaghetti?</aside>
+</section>
+
+<section id="thanks">
+<div class="velvet"></div><div class="sheen"></div><svg xmlns="http://www.w3.org/2000/svg" class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" style="width:1920px;height:1080px"><defs><pattern id="gp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#C8E64A" fill-opacity="0.4"/></pattern><radialGradient id="gf" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><mask id="gm"><rect width="1920" height="1080" fill="url(#gf)"/></mask></defs><rect width="1920" height="1080" fill="url(#gp)" mask="url(#gm)"/></svg><x-shape kind="ellipse" class="orb"></x-shape>
+<div class="thx-rings"><div class="ring" style="--d:0s"></div><div class="ring" style="--d:1.4s"></div><div class="ring" style="--d:2.8s"></div></div>
+
+<div class="thx">
+<p class="eyebrow r" style="--i:0">MoodFoods · Pitch</p>
+<div class="mask"><h1>Thank you</h1></div>
+<p class="thx-sub b" style="--i:6">for your attention</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="thx-ul" width="560" height="40" viewBox="0 0 560 40" style="width:560px;height:40px"><style>.d{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both}.df{stroke-dasharray:1;animation:dr 1.5s cubic-bezier(.6,0,.2,1) both,fi .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}@keyframes fi{from{fill-opacity:0}}</style><path d="M8 26 C 120 6, 260 34, 380 18 S 520 10, 552 22" pathLength="1" class="d" fill="none" stroke="#C8E64A" stroke-width="6" stroke-linecap="round" style="animation-delay:1.5s"/></svg>
+<div class="pills thx-pills"><p class="pill pill-on pp" style="--i:10">High protein</p><p class="pill pp" style="--i:11">Healthy</p><p class="pill pp" style="--i:12">Low carb</p><p class="pill pp" style="--i:13">Veggie</p></div>
+<p class="thx-q r" style="--i:15">Questions?</p>
+<p class="mute r" style="--i:16">Taha Bouisk &amp; Abdeldjalil Kadra</p>
+</div>
+<aside>(3:30–3:40) Thank you for your attention. We’re happy to take your questions, and you’re welcome to try the kiosk yourself.</aside>
 </section>
 
 </div>
 <div class="notes" id="notes" role="region" aria-label="Speaker notes"></div>
 <p class="hint" id="hint">Use ← → or swipe · N for notes · F for full screen</p>
 <div class="ui" id="ui">
-<button id="prev" aria-label="Previous slide">‹</button><span class="cnt" id="cnt">1 / 7</span><button id="next" aria-label="Next slide">›</button>
+<button id="prev" aria-label="Previous slide">‹</button><span class="cnt" id="cnt">1 / 8</span><button id="next" aria-label="Next slide">›</button>
 <button id="nb" aria-label="Show speaker notes" title="Notes (N)">✎</button><button id="fs" aria-label="Full screen" title="Full screen (F)">⤢</button>
 </div>
 <script>
